@@ -2,8 +2,10 @@
 
 ## this is tested file
 
-### 3 items:
+### 5 items:
 
-1. Item A
-2. Item B
-3. Item C
+1. Item A  (1)
+2. Item B  (2)
+3. Item C1 (3)
+4. Item C2 (4)
+5. Item C3 (5)
