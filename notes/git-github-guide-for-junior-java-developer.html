@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Git & GitHub Guide for a Junior Java Developer</title>
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--ink:#16233b;--mute:#5b6b85;--line:#d9e1ee;--acc:#2f5fd0;--code:#eef2f9;--ok:#1f8a4c;--warn:#b7791f;--bad:#c0392b}
+:root[data-theme=dark]{--bg:#0e1726;--panel:#14203a;--ink:#e6edf7;--mute:#9db0cc;--line:#26365a;--acc:#f2a33a;--code:#0b1322}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+aside{position:fixed;inset:0 auto 0 0;width:300px;padding:1.5rem 1rem 1.5rem 1.5rem;overflow:auto;border-right:1px solid var(--line);background:var(--panel)}
+aside b{display:block;font:700 1.15rem Georgia,serif;margin-bottom:.2rem}aside small{color:var(--mute)}
+nav{position:relative;margin:1.2rem 0 1rem .4rem;padding-left:1.4rem}
+nav:before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+nav a{position:relative;display:block;padding:.28rem 0;color:var(--mute);text-decoration:none;font-size:.93rem;line-height:1.35}
+nav a:before{content:"";position:absolute;left:-1.4rem;top:.62rem;width:12px;height:12px;border-radius:50%;background:var(--panel);border:2px solid var(--line)}
+nav a:hover{color:var(--ink)}nav a.on{color:var(--ink);font-weight:600}nav a.on:before{background:var(--acc);border-color:var(--acc)}
+button{font:inherit;cursor:pointer}#th{border:1px solid var(--line);background:none;color:var(--ink);border-radius:6px;padding:.25rem .7rem;font-size:.85rem}
+main{margin-left:300px;padding:3rem 2rem 5rem}article{max-width:860px;margin:auto}
+.hero{border-left:6px solid var(--acc);padding:.2rem 0 .2rem 1.2rem;margin-bottom:2.5rem}
+.hero h1{font:700 2.5rem/1.15 Georgia,serif;margin:0 0 .5rem}.hero p{margin:0;color:var(--mute)}
+h2{font:700 1.8rem/1.25 Georgia,serif;margin:3.5rem 0 1rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+h3{font:700 1.25rem/1.3 Georgia,serif;margin:2.2rem 0 .6rem}h4{margin:1.6rem 0 .4rem}
+a{color:var(--acc)}p,li{max-width:75ch}li{margin:.25rem 0}hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
+code{font:.88em ui-monospace,Consolas,"Cascadia Code",monospace;background:var(--code);padding:.12em .35em;border-radius:4px}
+pre{position:relative;margin:1rem 0;border:1px solid var(--line);border-radius:8px;background:var(--code);overflow:auto}
+pre code{display:block;background:none;padding:1rem 1.1rem;font-size:.86rem;line-height:1.55;white-space:pre}
+.codehilite{background:transparent!important}.codehilite pre{background:var(--code)!important}
+.cp{position:absolute;top:.4rem;right:.4rem;border:1px solid var(--line);background:var(--panel);color:var(--mute);border-radius:5px;padding:.1rem .5rem;font-size:.75rem;opacity:.85}
+.tw{overflow-x:auto;margin:1rem 0;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{padding:.55rem .8rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--code);font-weight:600}tr:last-child td{border-bottom:0}
+blockquote{margin:1.2rem 0;padding:.6rem 1.1rem;border-left:4px solid var(--acc);background:var(--panel);border-radius:0 8px 8px 0}blockquote p{margin:.3rem 0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#top{position:fixed;right:1.2rem;bottom:1.2rem;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:.4rem .9rem;display:none}
+@media(max-width:900px){aside{position:static;width:auto;border:0;border-bottom:1px solid var(--line)}main{margin:0;padding:1.5rem 1rem 4rem}.hero h1{font-size:1.8rem}}
+@media print{aside,#top,.cp{display:none}main{margin:0}}
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #ffffcc }
+.codehilite { background: #f0f0f0; }
+.codehilite .c { color: #60A0B0; font-style: italic } /* Comment */
+.codehilite .err { border: 1px solid #F00 } /* Error */
+.codehilite .k { color: #007020; font-weight: bold } /* Keyword */
+.codehilite .o { color: #666 } /* Operator */
+.codehilite .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.codehilite .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.codehilite .cp { color: #007020 } /* Comment.Preproc */
+.codehilite .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.codehilite .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.codehilite .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.codehilite .gd { color: #A00000 } /* Generic.Deleted */
+.codehilite .ge { font-style: italic } /* Generic.Emph */
+.codehilite .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #F00 } /* Generic.Error */
+.codehilite .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.codehilite .gi { color: #00A000 } /* Generic.Inserted */
+.codehilite .go { color: #888 } /* Generic.Output */
+.codehilite .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.codehilite .gt { color: #04D } /* Generic.Traceback */
+.codehilite .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.codehilite .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.codehilite .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.codehilite .kp { color: #007020 } /* Keyword.Pseudo */
+.codehilite .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.codehilite .kt { color: #902000 } /* Keyword.Type */
+.codehilite .m { color: #40A070 } /* Literal.Number */
+.codehilite .s { color: #4070A0 } /* Literal.String */
+.codehilite .na { color: #4070A0 } /* Name.Attribute */
+.codehilite .nb { color: #007020 } /* Name.Builtin */
+.codehilite .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.codehilite .no { color: #60ADD5 } /* Name.Constant */
+.codehilite .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.codehilite .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.codehilite .ne { color: #007020 } /* Name.Exception */
+.codehilite .nf { color: #06287E } /* Name.Function */
+.codehilite .nl { color: #002070; font-weight: bold } /* Name.Label */
+.codehilite .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.codehilite .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.codehilite .nv { color: #BB60D5 } /* Name.Variable */
+.codehilite .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.codehilite .w { color: #BBB } /* Text.Whitespace */
+.codehilite .mb { color: #40A070 } /* Literal.Number.Bin */
+.codehilite .mf { color: #40A070 } /* Literal.Number.Float */
+.codehilite .mh { color: #40A070 } /* Literal.Number.Hex */
+.codehilite .mi { color: #40A070 } /* Literal.Number.Integer */
+.codehilite .mo { color: #40A070 } /* Literal.Number.Oct */
+.codehilite .sa { color: #4070A0 } /* Literal.String.Affix */
+.codehilite .sb { color: #4070A0 } /* Literal.String.Backtick */
+.codehilite .sc { color: #4070A0 } /* Literal.String.Char */
+.codehilite .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.codehilite .s2 { color: #4070A0 } /* Literal.String.Double */
+.codehilite .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.codehilite .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.codehilite .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.codehilite .sx { color: #C65D09 } /* Literal.String.Other */
+.codehilite .sr { color: #235388 } /* Literal.String.Regex */
+.codehilite .s1 { color: #4070A0 } /* Literal.String.Single */
+.codehilite .ss { color: #517918 } /* Literal.String.Symbol */
+.codehilite .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #06287E } /* Name.Function.Magic */
+.codehilite .vc { color: #BB60D5 } /* Name.Variable.Class */
+.codehilite .vg { color: #BB60D5 } /* Name.Variable.Global */
+.codehilite .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.codehilite .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.codehilite .il { color: #40A070 } /* Literal.Number.Integer.Long */pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+:root[data-theme="dark"] .codehilite .hll { background-color: #49483e }
+:root[data-theme="dark"] .codehilite { background: #272822; color: #F8F8F2 }
+:root[data-theme="dark"] .codehilite .c { color: #959077 } /* Comment */
+:root[data-theme="dark"] .codehilite .err { color: #ED007E; background-color: #1E0010 } /* Error */
+:root[data-theme="dark"] .codehilite .esc { color: #F8F8F2 } /* Escape */
+:root[data-theme="dark"] .codehilite .g { color: #F8F8F2 } /* Generic */
+:root[data-theme="dark"] .codehilite .k { color: #66D9EF } /* Keyword */
+:root[data-theme="dark"] .codehilite .l { color: #AE81FF } /* Literal */
+:root[data-theme="dark"] .codehilite .n { color: #F8F8F2 } /* Name */
+:root[data-theme="dark"] .codehilite .o { color: #FF4689 } /* Operator */
+:root[data-theme="dark"] .codehilite .x { color: #F8F8F2 } /* Other */
+:root[data-theme="dark"] .codehilite .p { color: #F8F8F2 } /* Punctuation */
+:root[data-theme="dark"] .codehilite .ch { color: #959077 } /* Comment.Hashbang */
+:root[data-theme="dark"] .codehilite .cm { color: #959077 } /* Comment.Multiline */
+:root[data-theme="dark"] .codehilite .cp { color: #959077 } /* Comment.Preproc */
+:root[data-theme="dark"] .codehilite .cpf { color: #959077 } /* Comment.PreprocFile */
+:root[data-theme="dark"] .codehilite .c1 { color: #959077 } /* Comment.Single */
+:root[data-theme="dark"] .codehilite .cs { color: #959077 } /* Comment.Special */
+:root[data-theme="dark"] .codehilite .gd { color: #FF4689 } /* Generic.Deleted */
+:root[data-theme="dark"] .codehilite .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+:root[data-theme="dark"] .codehilite .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+:root[data-theme="dark"] .codehilite .gr { color: #FF4689 } /* Generic.Error */
+:root[data-theme="dark"] .codehilite .gh { color: #F8F8F2 } /* Generic.Heading */
+:root[data-theme="dark"] .codehilite .gi { color: #A6E22E } /* Generic.Inserted */
+:root[data-theme="dark"] .codehilite .go { color: #66D9EF } /* Generic.Output */
+:root[data-theme="dark"] .codehilite .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+:root[data-theme="dark"] .codehilite .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+:root[data-theme="dark"] .codehilite .gu { color: #959077 } /* Generic.Subheading */
+:root[data-theme="dark"] .codehilite .gt { color: #66D9EF } /* Generic.Traceback */
+:root[data-theme="dark"] .codehilite .kc { color: #66D9EF } /* Keyword.Constant */
+:root[data-theme="dark"] .codehilite .kd { color: #66D9EF } /* Keyword.Declaration */
+:root[data-theme="dark"] .codehilite .kn { color: #FF4689 } /* Keyword.Namespace */
+:root[data-theme="dark"] .codehilite .kp { color: #66D9EF } /* Keyword.Pseudo */
+:root[data-theme="dark"] .codehilite .kr { color: #66D9EF } /* Keyword.Reserved */
+:root[data-theme="dark"] .codehilite .kt { color: #66D9EF } /* Keyword.Type */
+:root[data-theme="dark"] .codehilite .ld { color: #E6DB74 } /* Literal.Date */
+:root[data-theme="dark"] .codehilite .m { color: #AE81FF } /* Literal.Number */
+:root[data-theme="dark"] .codehilite .s { color: #E6DB74 } /* Literal.String */
+:root[data-theme="dark"] .codehilite .na { color: #A6E22E } /* Name.Attribute */
+:root[data-theme="dark"] .codehilite .nb { color: #A6E22E } /* Name.Builtin */
+:root[data-theme="dark"] .codehilite .nc { color: #A6E22E } /* Name.Class */
+:root[data-theme="dark"] .codehilite .no { color: #66D9EF } /* Name.Constant */
+:root[data-theme="dark"] .codehilite .nd { color: #A6E22E } /* Name.Decorator */
+:root[data-theme="dark"] .codehilite .ni { color: #F8F8F2 } /* Name.Entity */
+:root[data-theme="dark"] .codehilite .ne { color: #A6E22E } /* Name.Exception */
+:root[data-theme="dark"] .codehilite .nf { color: #A6E22E } /* Name.Function */
+:root[data-theme="dark"] .codehilite .nl { color: #F8F8F2 } /* Name.Label */
+:root[data-theme="dark"] .codehilite .nn { color: #F8F8F2 } /* Name.Namespace */
+:root[data-theme="dark"] .codehilite .nx { color: #A6E22E } /* Name.Other */
+:root[data-theme="dark"] .codehilite .py { color: #F8F8F2 } /* Name.Property */
+:root[data-theme="dark"] .codehilite .nt { color: #FF4689 } /* Name.Tag */
+:root[data-theme="dark"] .codehilite .nv { color: #F8F8F2 } /* Name.Variable */
+:root[data-theme="dark"] .codehilite .ow { color: #FF4689 } /* Operator.Word */
+:root[data-theme="dark"] .codehilite .pm { color: #F8F8F2 } /* Punctuation.Marker */
+:root[data-theme="dark"] .codehilite .w { color: #F8F8F2 } /* Text.Whitespace */
+:root[data-theme="dark"] .codehilite .mb { color: #AE81FF } /* Literal.Number.Bin */
+:root[data-theme="dark"] .codehilite .mf { color: #AE81FF } /* Literal.Number.Float */
+:root[data-theme="dark"] .codehilite .mh { color: #AE81FF } /* Literal.Number.Hex */
+:root[data-theme="dark"] .codehilite .mi { color: #AE81FF } /* Literal.Number.Integer */
+:root[data-theme="dark"] .codehilite .mo { color: #AE81FF } /* Literal.Number.Oct */
+:root[data-theme="dark"] .codehilite .sa { color: #E6DB74 } /* Literal.String.Affix */
+:root[data-theme="dark"] .codehilite .sb { color: #E6DB74 } /* Literal.String.Backtick */
+:root[data-theme="dark"] .codehilite .sc { color: #E6DB74 } /* Literal.String.Char */
+:root[data-theme="dark"] .codehilite .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+:root[data-theme="dark"] .codehilite .sd { color: #E6DB74 } /* Literal.String.Doc */
+:root[data-theme="dark"] .codehilite .s2 { color: #E6DB74 } /* Literal.String.Double */
+:root[data-theme="dark"] .codehilite .se { color: #AE81FF } /* Literal.String.Escape */
+:root[data-theme="dark"] .codehilite .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+:root[data-theme="dark"] .codehilite .si { color: #E6DB74 } /* Literal.String.Interpol */
+:root[data-theme="dark"] .codehilite .sx { color: #E6DB74 } /* Literal.String.Other */
+:root[data-theme="dark"] .codehilite .sr { color: #E6DB74 } /* Literal.String.Regex */
+:root[data-theme="dark"] .codehilite .s1 { color: #E6DB74 } /* Literal.String.Single */
+:root[data-theme="dark"] .codehilite .ss { color: #E6DB74 } /* Literal.String.Symbol */
+:root[data-theme="dark"] .codehilite .bp { color: #A6E22E } /* Name.Builtin.Pseudo */
+:root[data-theme="dark"] .codehilite .fm { color: #A6E22E } /* Name.Function.Magic */
+:root[data-theme="dark"] .codehilite .vc { color: #F8F8F2 } /* Name.Variable.Class */
+:root[data-theme="dark"] .codehilite .vg { color: #F8F8F2 } /* Name.Variable.Global */
+:root[data-theme="dark"] .codehilite .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+:root[data-theme="dark"] .codehilite .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+:root[data-theme="dark"] .codehilite .il { color: #AE81FF } /* Literal.Number.Integer.Long */</style></head><body>
+<aside><b>Git &amp; GitHub guide</b><small>for a junior Java developer</small><nav><a href="#table-of-contents">Table of contents</a><a href="#1-the-mental-model">1. The mental model</a><a href="#2-first-time-setup">2. First-time setup</a><a href="#3-part-1-local-repository">3. Part 1: Local repository</a><a href="#4-part-2-remote-repository-github">4. Part 2: Remote repository (GitHub)</a><a href="#5-part-3-practice-flow">5. Part 3: Practice flow</a><a href="#6-part-4-the-editor-vim">6. Part 4: The editor (Vim)</a><a href="#7-java-project-specifics">7. Java project specifics</a><a href="#8-good-commit-messages-and-branch-names">8. Good commit messages and branch names</a><a href="#9-undo-cheat-sheet">9. Undo cheat sheet</a><a href="#10-common-errors-and-fixes">10. Common errors and fixes</a><a href="#11-practice-sandbox-exercises">11. Practice sandbox: exercises</a><a href="#12-one-page-cheat-sheet">12. One-page cheat sheet</a><a href="#13-glossary">13. Glossary</a></nav><button id="th">Light / dark</button></aside>
+<main><article><header class="hero"><h1>Git &amp; GitHub Guide for a Junior Java Developer</h1>
+<p>Local repo, remote repo, daily practice flow, and the Vim editor for commit messages, squash and rebase. All commands are generic: replace the &lt;placeholders&gt; with your own values.</p></header>
+
+<p>A practical reference you can keep open while you work. Every command is generic: replace placeholders in <code>&lt;angle brackets&gt;</code> with your own values.</p>
+<p><strong>Conventions used in this guide</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;repo&gt;</code>, <code>&lt;branch&gt;</code>, <code>&lt;user&gt;</code>, <code>&lt;hash&gt;</code></td>
+<td>Replace with your own value</td>
+</tr>
+<tr>
+<td>🟢</td>
+<td>Safe: read-only, or easy to undo</td>
+</tr>
+<tr>
+<td>🟡</td>
+<td>Changes things, but recoverable</td>
+</tr>
+<tr>
+<td>🔴</td>
+<td>Dangerous: can lose work or rewrite history</td>
+</tr>
+</tbody>
+</table></div>
+<p>Commands are written for <strong>Git Bash</strong> (Windows), and work the same in macOS/Linux terminals and in the IntelliJ IDEA terminal.</p>
+<hr />
+<h2 id="table-of-contents">Table of contents</h2>
+<ol>
+<li><a href="#1-the-mental-model">The mental model</a></li>
+<li><a href="#2-first-time-setup">First-time setup</a></li>
+<li><a href="#3-part-1-local-repository">Part 1: Local repository</a></li>
+<li><a href="#4-part-2-remote-repository-github">Part 2: Remote repository (GitHub)</a></li>
+<li><a href="#5-part-3-practice-flow">Part 3: Practice flow (daily work and pull requests)</a></li>
+<li><a href="#6-part-4-the-editor-vim">Part 4: The editor (Vim): commit messages, squash, rebase</a></li>
+<li><a href="#7-java-project-specifics">Java project specifics</a></li>
+<li><a href="#8-good-commit-messages-and-branch-names">Good commit messages and branch names</a></li>
+<li><a href="#9-undo-cheat-sheet">Undo cheat sheet: "I made a mistake"</a></li>
+<li><a href="#10-common-errors-and-fixes">Common errors and fixes</a></li>
+<li><a href="#11-practice-sandbox-exercises">Practice sandbox: exercises</a></li>
+<li><a href="#12-one-page-cheat-sheet">One-page cheat sheet</a></li>
+<li><a href="#13-glossary">Glossary</a></li>
+</ol>
+<hr />
+<h2 id="1-the-mental-model">1. The mental model</h2>
+<p>Git has <strong>four places</strong> where your code can live. Almost every command moves changes between them.</p>
+<div class="codehilite"><pre><span></span><code> Working directory  --git add--&gt;   Staging area   --git commit--&gt;   Local repository   --git push--&gt;   Remote repository
+ (files you edit)   &lt;--restore--   (index: what    &lt;--reset-----    (your commits,      &lt;--fetch/pull--  (GitHub)
+                                    goes in the                       on your machine)
+                                    next commit)
+</code></pre></div>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Place</th>
+<th>What it holds</th>
+<th>Check it with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Working directory</strong></td>
+<td>Your files as you edit them</td>
+<td><code>git status</code></td>
+</tr>
+<tr>
+<td><strong>Staging area (index)</strong></td>
+<td>Changes you marked for the next commit</td>
+<td><code>git diff --staged</code></td>
+</tr>
+<tr>
+<td><strong>Local repository</strong></td>
+<td>The full history of commits on your machine</td>
+<td><code>git log</code></td>
+</tr>
+<tr>
+<td><strong>Remote repository</strong></td>
+<td>A shared copy of the history (GitHub)</td>
+<td><code>git log origin/main</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Key terms:</p>
+<ul>
+<li><strong>Commit</strong>: a snapshot of the project plus a message, identified by a hash like <code>a1b2c3d</code>.</li>
+<li><strong>Branch</strong>: a movable label that points to a commit. Creating a branch is instant and cheap.</li>
+<li><strong>HEAD</strong>: "where you are now", usually the tip of your current branch.</li>
+<li><strong><code>origin</code></strong>: the default name for the remote you cloned from.</li>
+<li><strong><code>origin/main</code></strong>: your local, read-only memory of where <code>main</code> is on the remote (updated by <code>fetch</code>/<code>pull</code>).</li>
+</ul>
+<p><strong>Git is not GitHub.</strong> Git is the version control tool on your computer. GitHub is a website that hosts Git repositories and adds pull requests, issues, code review, and Actions (CI).</p>
+<hr />
+<h2 id="2-first-time-setup">2. First-time setup</h2>
+<p>Do this once per computer.</p>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>--version<span class="w">                                   </span><span class="c1"># 🟢 check Git is installed</span>
+
+git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.name<span class="w">  </span><span class="s2">"Your Name"</span><span class="w">      </span><span class="c1"># name shown on your commits</span>
+git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.email<span class="w"> </span><span class="s2">"you@example.com"</span><span class="w">  </span><span class="c1"># use the email tied to your GitHub account (or its noreply address)</span>
+
+git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>init.defaultBranch<span class="w"> </span>main<span class="w">     </span><span class="c1"># new repos start on "main", not "master"</span>
+git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>core.autocrlf<span class="w"> </span><span class="nb">true</span><span class="w">          </span><span class="c1"># Windows only: handle line endings (macOS/Linux: input)</span>
+git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>pull.rebase<span class="w"> </span><span class="nb">false</span><span class="w">           </span><span class="c1"># choose how "git pull" combines (see section 4.3)</span>
+git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>core.editor<span class="w"> </span><span class="s2">"code --wait"</span><span class="w">   </span><span class="c1"># optional: use VS Code instead of Vim (see section 6.9)</span>
+
+git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>--list<span class="w">                      </span><span class="c1"># 🟢 view your settings</span>
+git<span class="w"> </span>config<span class="w"> </span>user.email<span class="w">                           </span><span class="c1"># 🟢 which email will THIS repo use right now</span>
+</code></pre></div>
+
+<p><strong>Config levels</strong> (the more specific one wins):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Flag</th>
+<th>Stored in</th>
+<th>Applies to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System</td>
+<td><code>--system</code></td>
+<td>Git install folder</td>
+<td>Every user on the machine</td>
+</tr>
+<tr>
+<td>Global</td>
+<td><code>--global</code></td>
+<td><code>~/.gitconfig</code></td>
+<td>Every repo of your user</td>
+</tr>
+<tr>
+<td>Local</td>
+<td><code>--local</code> (default inside a repo)</td>
+<td><code>&lt;repo&gt;/.git/config</code></td>
+<td>Only this repo</td>
+</tr>
+</tbody>
+</table></div>
+<p>See where a value comes from: <code>git config --show-origin user.email</code>.</p>
+<p><strong>Authentication to GitHub</strong> (you need one of these to push):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Remote URL looks like</th>
+<th>How it works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTPS</td>
+<td><code>https://github.com/&lt;user&gt;/&lt;repo&gt;.git</code></td>
+<td>Git Credential Manager opens a browser login once and remembers it. GitHub no longer accepts account passwords for Git; use the browser login or a <strong>personal access token</strong>.</td>
+</tr>
+<tr>
+<td>SSH</td>
+<td><code>git@github.com:&lt;user&gt;/&lt;repo&gt;.git</code></td>
+<td>You create a key pair (<code>ssh-keygen -t ed25519 -C "you@example.com"</code>) and add the <strong>public</strong> key (<code>.pub</code>) in GitHub → Settings → SSH and GPG keys. Test with <code>ssh -T git@github.com</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Never share or commit your private key or tokens.</p>
+<hr />
+<h2 id="3-part-1-local-repository">3. Part 1: Local repository</h2>
+<h3 id="31-create-or-copy-a-repository">3.1 Create or copy a repository</h3>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>init<span class="w">                         </span><span class="c1"># 🟢 turn the current folder into a Git repo</span>
+git<span class="w"> </span>init<span class="w"> </span>my-project<span class="w">              </span><span class="c1"># create a new folder and init it</span>
+git<span class="w"> </span>clone<span class="w"> </span>&lt;url&gt;<span class="w">                  </span><span class="c1"># 🟢 copy a remote repo (with full history) to your machine</span>
+git<span class="w"> </span>clone<span class="w"> </span>&lt;url&gt;<span class="w"> </span>my-folder<span class="w">        </span><span class="c1"># clone into a specific folder name</span>
+git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>&lt;url&gt;<span class="w">        </span><span class="c1"># shallow clone: latest snapshot only (faster for big repos)</span>
+</code></pre></div>
+
+<h3 id="32-check-the-state-use-these-constantly">3.2 Check the state (use these constantly)</h3>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>status<span class="w">                       </span><span class="c1"># 🟢 what changed, what is staged, which branch</span>
+git<span class="w"> </span>status<span class="w"> </span>-s<span class="w">                    </span><span class="c1"># 🟢 short format (M = modified, A = added, ?? = untracked)</span>
+git<span class="w"> </span>diff<span class="w">                         </span><span class="c1"># 🟢 unstaged changes (working directory vs staging)</span>
+git<span class="w"> </span>diff<span class="w"> </span>--staged<span class="w">                </span><span class="c1"># 🟢 staged changes (what the next commit will contain)</span>
+git<span class="w"> </span>diff<span class="w"> </span>&lt;branchA&gt;..&lt;branchB&gt;<span class="w">    </span><span class="c1"># 🟢 differences between two branches</span>
+git<span class="w"> </span>diff<span class="w"> </span>&lt;hash1&gt;<span class="w"> </span>&lt;hash2&gt;<span class="w">         </span><span class="c1"># 🟢 differences between two commits</span>
+</code></pre></div>
+
+<p><strong>Habit:</strong> run <code>git status</code> before and after almost everything.</p>
+<h3 id="33-stage-and-commit">3.3 Stage and commit</h3>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>add<span class="w"> </span>&lt;file&gt;<span class="w">                   </span><span class="c1"># 🟡 stage one file</span>
+git<span class="w"> </span>add<span class="w"> </span>src/<span class="w"> </span>pom.xml<span class="w">             </span><span class="c1"># stage several paths</span>
+git<span class="w"> </span>add<span class="w"> </span>.<span class="w">                        </span><span class="c1"># stage everything in the current folder (check status first!)</span>
+git<span class="w"> </span>add<span class="w"> </span>-p<span class="w">                       </span><span class="c1"># stage piece by piece (interactive: y = yes, n = no, s = split, q = quit)</span>
+git<span class="w"> </span>add<span class="w"> </span>-u<span class="w">                       </span><span class="c1"># stage modifications and deletions of tracked files only (no new files)</span>
+
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Add player validation"</span><span class="w">     </span><span class="c1"># 🟡 commit what is staged</span>
+git<span class="w"> </span>commit<span class="w">                                </span><span class="c1"># open the editor to write a longer message (see Part 4)</span>
+git<span class="w"> </span>commit<span class="w"> </span>-am<span class="w"> </span><span class="s2">"Fix typo"</span><span class="w">                 </span><span class="c1"># stage tracked files + commit (does NOT include new files)</span>
+git<span class="w"> </span>commit<span class="w"> </span>--amend<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Better message"</span><span class="w">    </span><span class="c1"># 🟡 replace the last commit's message</span>
+git<span class="w"> </span>commit<span class="w"> </span>--amend<span class="w"> </span>--no-edit<span class="w">              </span><span class="c1"># 🟡 add currently staged changes to the last commit, keep message</span>
+</code></pre></div>
+
+<blockquote>
+<p><strong>Rule of thumb:</strong> one commit = one logical change that compiles and makes sense by itself.</p>
+</blockquote>
+<h3 id="34-look-at-history">3.4 Look at history</h3>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>log<span class="w">                                   </span><span class="c1"># 🟢 full history (press q to quit the pager)</span>
+git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w">                         </span><span class="c1"># 🟢 one line per commit</span>
+git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>--graph<span class="w"> </span>--decorate<span class="w"> </span>--all<span class="w">   </span><span class="c1"># 🟢 branch graph: the best overview</span>
+git<span class="w"> </span>log<span class="w"> </span>-5<span class="w">                                </span><span class="c1"># last 5 commits</span>
+git<span class="w"> </span>log<span class="w"> </span>--author<span class="o">=</span><span class="s2">"&lt;name&gt;"</span><span class="w">                 </span><span class="c1"># commits by an author</span>
+git<span class="w"> </span>log<span class="w"> </span>--since<span class="o">=</span><span class="s2">"2 weeks ago"</span><span class="w">             </span><span class="c1"># recent commits</span>
+git<span class="w"> </span>log<span class="w"> </span>--<span class="w"> </span>&lt;file&gt;<span class="w">                         </span><span class="c1"># history of one file</span>
+git<span class="w"> </span>log<span class="w"> </span>-p<span class="w"> </span>&lt;file&gt;<span class="w">                         </span><span class="c1"># history of one file, with the changes</span>
+git<span class="w"> </span>log<span class="w"> </span>--format<span class="o">=</span><span class="s2">"%h %an &lt;%ae&gt; %s"</span><span class="w">        </span><span class="c1"># custom format: hash, author, email, message</span>
+git<span class="w"> </span>show<span class="w"> </span>&lt;hash&gt;<span class="w">                           </span><span class="c1"># 🟢 details and changes of one commit</span>
+git<span class="w"> </span>show<span class="w"> </span>HEAD<span class="w">                             </span><span class="c1"># the last commit</span>
+git<span class="w"> </span>blame<span class="w"> </span>&lt;file&gt;<span class="w">                          </span><span class="c1"># 🟢 who last changed each line</span>
+git<span class="w"> </span>shortlog<span class="w"> </span>-sn<span class="w">                          </span><span class="c1"># commit count per author</span>
+</code></pre></div>
+
+<p>Handy alias so you don't retype the graph command:</p>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>alias.lg<span class="w"> </span><span class="s2">"log --oneline --graph --decorate --all"</span>
+git<span class="w"> </span>lg
+</code></pre></div>
+
+<h3 id="35-undo-local-changes-not-committed-yet">3.5 Undo local changes (not committed yet)</h3>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>restore<span class="w"> </span>&lt;file&gt;<span class="w">                </span><span class="c1"># 🔴 discard working-directory changes of a file (cannot be undone!)</span>
+git<span class="w"> </span>restore<span class="w"> </span>.<span class="w">                     </span><span class="c1"># 🔴 discard ALL unstaged changes</span>
+git<span class="w"> </span>restore<span class="w"> </span>--staged<span class="w"> </span>&lt;file&gt;<span class="w">       </span><span class="c1"># 🟡 unstage a file (keeps your edits)</span>
+git<span class="w"> </span>restore<span class="w"> </span>--source<span class="o">=</span>&lt;hash&gt;<span class="w"> </span>&lt;file&gt;<span class="w">   </span><span class="c1"># bring a file back as it was in a commit</span>
+git<span class="w"> </span>clean<span class="w"> </span>-n<span class="w">                      </span><span class="c1"># 🟢 preview which untracked files would be deleted</span>
+git<span class="w"> </span>clean<span class="w"> </span>-fd<span class="w">                     </span><span class="c1"># 🔴 delete untracked files and folders (cannot be undone)</span>
+</code></pre></div>
+
+<blockquote>
+<p>Always run <code>git clean -n</code> (dry run) first.</p>
+</blockquote>
+<h3 id="36-undo-commits">3.6 Undo commits</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Command</th>
+<th>History rewritten?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Undo the last commit, <strong>keep changes staged</strong></td>
+<td><code>git reset --soft HEAD~1</code></td>
+<td>Yes (local only)</td>
+</tr>
+<tr>
+<td>Undo the last commit, <strong>keep changes unstaged</strong></td>
+<td><code>git reset HEAD~1</code> (same as <code>--mixed</code>)</td>
+<td>Yes (local only)</td>
+</tr>
+<tr>
+<td>Undo the last commit and <strong>throw changes away</strong></td>
+<td><code>git reset --hard HEAD~1</code> 🔴</td>
+<td>Yes (local only)</td>
+</tr>
+<tr>
+<td>Undo a commit <strong>safely, by adding a new opposite commit</strong></td>
+<td><code>git revert &lt;hash&gt;</code></td>
+<td>No (safe for shared branches)</td>
+</tr>
+<tr>
+<td>Fix the last commit's message</td>
+<td><code>git commit --amend -m "..."</code></td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>reset<span class="w"> </span>--soft<span class="w"> </span>HEAD~3<span class="w">           </span><span class="c1"># go back 3 commits, keep all their changes staged (great for re-committing as one)</span>
+git<span class="w"> </span>reset<span class="w"> </span>--hard<span class="w"> </span>&lt;hash&gt;<span class="w">           </span><span class="c1"># 🔴 move the branch AND your files to that commit</span>
+git<span class="w"> </span>revert<span class="w"> </span>&lt;hash&gt;<span class="w">                 </span><span class="c1"># create a new commit that undoes &lt;hash&gt;</span>
+git<span class="w"> </span>revert<span class="w"> </span>-m<span class="w"> </span><span class="m">1</span><span class="w"> </span>&lt;merge-hash&gt;<span class="w">      </span><span class="c1"># undo a merge commit (-m 1 = keep the first parent's side)</span>
+</code></pre></div>
+
+<blockquote>
+<p><strong>Golden rule:</strong> <code>reset</code> and <code>amend</code> rewrite history, so use them only on commits that are <strong>not pushed</strong> (or on your own branch nobody else uses). For anything shared, use <code>revert</code>.</p>
+</blockquote>
+<h3 id="37-stash-put-work-aside-temporarily">3.7 Stash: put work aside temporarily</h3>
+<p>Use it when you must switch branches but aren't ready to commit.</p>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>stash<span class="w">                         </span><span class="c1"># 🟡 shelve tracked changes</span>
+git<span class="w"> </span>stash<span class="w"> </span>push<span class="w"> </span>-m<span class="w"> </span><span class="s2">"wip: login form"</span><span class="w">   </span><span class="c1"># shelve with a name</span>
+git<span class="w"> </span>stash<span class="w"> </span>-u<span class="w">                      </span><span class="c1"># also include untracked files</span>
+git<span class="w"> </span>stash<span class="w"> </span>list<span class="w">                    </span><span class="c1"># 🟢 list stashes (stash@{0} is the newest)</span>
+git<span class="w"> </span>stash<span class="w"> </span>show<span class="w"> </span>-p<span class="w"> </span>stash@<span class="o">{</span><span class="m">0</span><span class="o">}</span><span class="w">       </span><span class="c1"># 🟢 see what is inside</span>
+git<span class="w"> </span>stash<span class="w"> </span>pop<span class="w">                     </span><span class="c1"># re-apply the newest stash and remove it</span>
+git<span class="w"> </span>stash<span class="w"> </span>apply<span class="w"> </span>stash@<span class="o">{</span><span class="m">1</span><span class="o">}</span><span class="w">         </span><span class="c1"># re-apply a specific stash, keep it in the list</span>
+git<span class="w"> </span>stash<span class="w"> </span>drop<span class="w"> </span>stash@<span class="o">{</span><span class="m">0</span><span class="o">}</span><span class="w">          </span><span class="c1"># delete a stash</span>
+git<span class="w"> </span>stash<span class="w"> </span>clear<span class="w">                   </span><span class="c1"># 🔴 delete all stashes</span>
+</code></pre></div>
+
+<h3 id="38-branches">3.8 Branches</h3>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>branch<span class="w">                        </span><span class="c1"># 🟢 list local branches (* = current)</span>
+git<span class="w"> </span>branch<span class="w"> </span>-a<span class="w">                     </span><span class="c1"># 🟢 list local + remote-tracking branches</span>
+git<span class="w"> </span>branch<span class="w"> </span>-vv<span class="w">                    </span><span class="c1"># 🟢 show each branch's upstream and last commit</span>
+git<span class="w"> </span>branch<span class="w"> </span>&lt;name&gt;<span class="w">                 </span><span class="c1"># create a branch (stay where you are)</span>
+git<span class="w"> </span>switch<span class="w"> </span>&lt;name&gt;<span class="w">                 </span><span class="c1"># 🟡 move to a branch</span>
+git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>&lt;name&gt;<span class="w">              </span><span class="c1"># create a branch and move to it (most common)</span>
+git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>&lt;name&gt;<span class="w"> </span>&lt;hash<span class="p">|</span>branch&gt;<span class="w">   </span><span class="c1"># create from a specific starting point</span>
+git<span class="w"> </span>switch<span class="w"> </span>-<span class="w">                      </span><span class="c1"># jump back to the previous branch</span>
+git<span class="w"> </span>branch<span class="w"> </span>-m<span class="w"> </span>&lt;old&gt;<span class="w"> </span>&lt;new&gt;<span class="w">         </span><span class="c1"># rename a branch</span>
+git<span class="w"> </span>branch<span class="w"> </span>-d<span class="w"> </span>&lt;name&gt;<span class="w">              </span><span class="c1"># delete a merged branch (safe: refuses if unmerged)</span>
+git<span class="w"> </span>branch<span class="w"> </span>-D<span class="w"> </span>&lt;name&gt;<span class="w">              </span><span class="c1"># 🔴 force-delete a branch even if unmerged</span>
+</code></pre></div>
+
+<p><code>git checkout</code> does the same things (<code>git checkout &lt;branch&gt;</code>, <code>git checkout -b &lt;branch&gt;</code>), plus file restoring. It's older and does too many jobs, so <code>switch</code> and <code>restore</code> are the clearer modern commands. You will still see <code>checkout</code> everywhere in tutorials.</p>
+<p><strong>Detached HEAD</strong> (you checked out a commit or tag directly, <code>git checkout &lt;hash&gt;</code>): you're not on any branch, and new commits can get lost. To keep your work: <code>git switch -c &lt;new-branch&gt;</code>. To get out: <code>git switch main</code>.</p>
+<h3 id="39-combine-branches-merge-vs-rebase">3.9 Combine branches: merge vs rebase</h3>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>main
+git<span class="w"> </span>merge<span class="w"> </span>&lt;feature&gt;<span class="w">               </span><span class="c1"># 🟡 bring &lt;feature&gt; into main</span>
+git<span class="w"> </span>merge<span class="w"> </span>--no-ff<span class="w"> </span>&lt;feature&gt;<span class="w">       </span><span class="c1"># always create a merge commit (keeps the branch visible in history)</span>
+git<span class="w"> </span>merge<span class="w"> </span>--squash<span class="w"> </span>&lt;feature&gt;<span class="w">      </span><span class="c1"># 🟡 take all changes as staged, then YOU commit once (one tidy commit)</span>
+git<span class="w"> </span>merge<span class="w"> </span>--abort<span class="w">                 </span><span class="c1"># cancel a merge in progress (e.g., conflicts you don't want to handle now)</span>
+</code></pre></div>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Merge</strong></th>
+<th><strong>Rebase</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What it does</td>
+<td>Joins two histories with a merge commit (or fast-forwards)</td>
+<td>Replays your commits on top of another branch, making history linear</td>
+</tr>
+<tr>
+<td>History</td>
+<td>Preserved as it happened</td>
+<td>Rewritten (new hashes)</td>
+</tr>
+<tr>
+<td>Safe on shared/pushed branches?</td>
+<td>Yes</td>
+<td><strong>No</strong>, only on your own unpushed branches</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>Merging a finished feature into <code>main</code></td>
+<td>Updating your feature branch with the latest <code>main</code> before opening a PR</td>
+</tr>
+</tbody>
+</table></div>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>feature/login
+git<span class="w"> </span>rebase<span class="w"> </span>main<span class="w">                   </span><span class="c1"># 🟡 replay your branch on top of the latest main</span>
+git<span class="w"> </span>rebase<span class="w"> </span>--continue<span class="w">             </span><span class="c1"># after fixing a conflict and staging the fix</span>
+git<span class="w"> </span>rebase<span class="w"> </span>--abort<span class="w">                </span><span class="c1"># 🟢 give up, go back to how it was before the rebase</span>
+git<span class="w"> </span>rebase<span class="w"> </span>--skip<span class="w">                 </span><span class="c1"># drop the commit that conflicts</span>
+</code></pre></div>
+
+<p><strong>Fast-forward</strong> means <code>main</code> simply moves forward because your branch is directly ahead, so no merge commit is needed.</p>
+<h3 id="310-conflicts">3.10 Conflicts</h3>
+<p>A conflict happens when two branches changed the same lines. Git stops and marks the file:</p>
+<div class="codehilite"><pre><span></span><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+int maxPlayers = 10;           // your current branch's version
+=======
+int maxPlayers = 12;           // the incoming branch's version
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/limits
+</code></pre></div>
+
+<p>Resolve it:</p>
+<ol>
+<li>Open the file, decide what the final code should be, and <strong>delete the three marker lines</strong> (<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>).</li>
+<li><code>git add &lt;file&gt;</code> to mark it resolved.</li>
+<li>Finish: after a merge run <code>git commit</code> (or <code>git merge --continue</code>); after a rebase run <code>git rebase --continue</code>.</li>
+<li>Build and run the tests, since a resolved conflict can still break the code.</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>status<span class="w">                        </span><span class="c1"># lists "both modified" files = conflicts</span>
+git<span class="w"> </span>diff<span class="w"> </span>--name-only<span class="w"> </span>--diff-filter<span class="o">=</span>U<span class="w">   </span><span class="c1"># just the conflicted files</span>
+git<span class="w"> </span>checkout<span class="w"> </span>--ours<span class="w"> </span>&lt;file&gt;<span class="w">        </span><span class="c1"># take your side of a file entirely</span>
+git<span class="w"> </span>checkout<span class="w"> </span>--theirs<span class="w"> </span>&lt;file&gt;<span class="w">      </span><span class="c1"># take the incoming side entirely</span>
+</code></pre></div>
+
+<blockquote>
+<p>During a <strong>rebase</strong>, "ours" and "theirs" are swapped (ours = the branch you're rebasing onto). Be careful.</p>
+</blockquote>
+<p><strong>In IntelliJ IDEA:</strong> Git → Resolve Conflicts → Merge. You get a 3-pane view (yours / result / theirs); use the arrows to accept changes and click <strong>Apply</strong>.</p>
+<h3 id="311-tags-releases">3.11 Tags (releases)</h3>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>tag<span class="w">                           </span><span class="c1"># 🟢 list tags</span>
+git<span class="w"> </span>tag<span class="w"> </span>v1.0.0<span class="w">                    </span><span class="c1"># lightweight tag at the current commit</span>
+git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>v1.0.0<span class="w"> </span>-m<span class="w"> </span><span class="s2">"First release"</span><span class="w">   </span><span class="c1"># annotated tag (recommended; has author, date, message)</span>
+git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>v0.9.0<span class="w"> </span>&lt;hash&gt;<span class="w"> </span>-m<span class="w"> </span><span class="s2">"msg"</span><span class="w">      </span><span class="c1"># tag an older commit</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>v1.0.0<span class="w">            </span><span class="c1"># tags are NOT pushed automatically</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>--tags<span class="w">            </span><span class="c1"># push all tags</span>
+git<span class="w"> </span>tag<span class="w"> </span>-d<span class="w"> </span>v1.0.0<span class="w">                 </span><span class="c1"># delete locally</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>--delete<span class="w"> </span>v1.0.0<span class="w">   </span><span class="c1"># delete on the remote</span>
+</code></pre></div>
+
+<h3 id="312-cherry-pick-copy-one-commit">3.12 Cherry-pick (copy one commit)</h3>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>release/1.0
+git<span class="w"> </span>cherry-pick<span class="w"> </span>&lt;hash&gt;<span class="w">            </span><span class="c1"># 🟡 copy that commit onto the current branch</span>
+git<span class="w"> </span>cherry-pick<span class="w"> </span>&lt;hash1&gt;<span class="w"> </span>&lt;hash2&gt;<span class="w">   </span><span class="c1"># several commits</span>
+git<span class="w"> </span>cherry-pick<span class="w"> </span>--abort<span class="w">           </span><span class="c1"># cancel if it conflicts and you don't want it</span>
+</code></pre></div>
+
+<p>Typical use: a bug fix made on <code>main</code> must also go into a release branch.</p>
+<h3 id="313-remove-rename-and-ignore-files">3.13 Remove, rename, and ignore files</h3>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>rm<span class="w"> </span>&lt;file&gt;<span class="w">                     </span><span class="c1"># delete a file and stage the deletion</span>
+git<span class="w"> </span>rm<span class="w"> </span>--cached<span class="w"> </span>&lt;file&gt;<span class="w">            </span><span class="c1"># stop tracking a file but KEEP it on disk (use after adding it to .gitignore)</span>
+git<span class="w"> </span>rm<span class="w"> </span>-r<span class="w"> </span>--cached<span class="w"> </span>.idea/<span class="w">         </span><span class="c1"># stop tracking a whole folder</span>
+git<span class="w"> </span>mv<span class="w"> </span>&lt;old&gt;<span class="w"> </span>&lt;new&gt;<span class="w">                </span><span class="c1"># rename/move a file and stage it</span>
+</code></pre></div>
+
+<p><strong>.gitignore</strong> lists files Git should never track. It only affects files that are <strong>not yet tracked</strong>; for already-tracked files use <code>git rm --cached</code> first. See section 7 for a Java template.</p>
+<h3 id="314-find-things">3.14 Find things</h3>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>grep<span class="w"> </span><span class="s2">"TODO"</span><span class="w">                   </span><span class="c1"># 🟢 search tracked files</span>
+git<span class="w"> </span>log<span class="w"> </span>-S<span class="s2">"methodName"</span><span class="w">            </span><span class="c1"># commits that added/removed that text</span>
+git<span class="w"> </span>log<span class="w"> </span>--grep<span class="o">=</span><span class="s2">"login"</span><span class="w">            </span><span class="c1"># commits whose message contains "login"</span>
+git<span class="w"> </span>bisect<span class="w"> </span>start<span class="w">                  </span><span class="c1"># binary-search which commit introduced a bug:</span>
+git<span class="w"> </span>bisect<span class="w"> </span>bad<span class="w">                    </span><span class="c1">#   mark the current commit as bad</span>
+git<span class="w"> </span>bisect<span class="w"> </span>good<span class="w"> </span>&lt;hash&gt;<span class="w">            </span><span class="c1">#   mark a known good commit; Git checks out midpoints</span>
+git<span class="w"> </span>bisect<span class="w"> </span>reset<span class="w">                  </span><span class="c1">#   finish and return</span>
+</code></pre></div>
+
+<h3 id="315-reflog-the-safety-net">3.15 Reflog: the safety net 🟢</h3>
+<p><code>git reflog</code> records every place <code>HEAD</code> has been, including commits you "lost" with <code>reset --hard</code>, a bad rebase, or a deleted branch. Entries are kept for about 90 days by default.</p>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>reflog<span class="w">                        </span><span class="c1"># list recent HEAD positions: HEAD@{0}, HEAD@{1}, ...</span>
+git<span class="w"> </span>reset<span class="w"> </span>--hard<span class="w"> </span>HEAD@<span class="o">{</span><span class="m">1</span><span class="o">}</span><span class="w">         </span><span class="c1"># 🔴 go back to where HEAD was one step ago</span>
+git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>rescued<span class="w"> </span>&lt;hash&gt;<span class="w">      </span><span class="c1"># recreate a lost branch from a hash found in the reflog</span>
+</code></pre></div>
+
+<p>This only works for commits that were once in your <strong>local</strong> repo. Uncommitted changes that you discarded are <strong>not</strong> recoverable.</p>
+<hr />
+<h2 id="4-part-2-remote-repository-github">4. Part 2: Remote repository (GitHub)</h2>
+<h3 id="41-connect-a-local-repo-to-a-remote">4.1 Connect a local repo to a remote</h3>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>remote<span class="w"> </span>-v<span class="w">                                  </span><span class="c1"># 🟢 list remotes and their URLs</span>
+git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>origin<span class="w"> </span>&lt;url&gt;<span class="w">                    </span><span class="c1"># add a remote named "origin"</span>
+git<span class="w"> </span>remote<span class="w"> </span>set-url<span class="w"> </span>origin<span class="w"> </span>&lt;new-url&gt;<span class="w">            </span><span class="c1"># change a remote's URL (e.g., HTTPS → SSH)</span>
+git<span class="w"> </span>remote<span class="w"> </span>rename<span class="w"> </span>origin<span class="w"> </span>upstream<span class="w">              </span><span class="c1"># rename a remote</span>
+git<span class="w"> </span>remote<span class="w"> </span>remove<span class="w"> </span>&lt;name&gt;<span class="w">                       </span><span class="c1"># delete a remote entry</span>
+git<span class="w"> </span>remote<span class="w"> </span>show<span class="w"> </span>origin<span class="w">                         </span><span class="c1"># 🟢 detailed info (branches, tracking, stale refs)</span>
+</code></pre></div>
+
+<p><strong>Publishing a brand-new local project:</strong></p>
+<ol>
+<li>On GitHub, create a repository. For an existing local project, create it <strong>empty</strong> (no README, .gitignore, or license), otherwise histories differ and the first push is rejected.</li>
+<li>Then:
+   <code>bash
+   git branch -M main                 # make sure the local branch is called main
+   git remote add origin &lt;url&gt;
+   git push -u origin main            # first push; -u remembers the upstream</code></li>
+</ol>
+<h3 id="42-send-changes-push">4.2 Send changes: push</h3>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>push<span class="w">                                   </span><span class="c1"># push the current branch to its upstream</span>
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>&lt;branch&gt;<span class="w">                </span><span class="c1"># first push of a new branch; links local ↔ remote</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>&lt;branch&gt;<span class="w">                   </span><span class="c1"># push a specific branch</span>
+git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>--delete<span class="w"> </span>&lt;branch&gt;<span class="w">          </span><span class="c1"># 🟡 delete a branch on the remote</span>
+git<span class="w"> </span>push<span class="w"> </span>--force-with-lease<span class="w">                </span><span class="c1"># 🔴 safer force push, refuses if someone else pushed meanwhile</span>
+git<span class="w"> </span>push<span class="w"> </span>--force<span class="w">                           </span><span class="c1"># 🔴🔴 overwrites the remote no matter what: avoid</span>
+</code></pre></div>
+
+<p>Use a force push only after rewriting <strong>your own</strong> branch (amend, rebase, squash). Never force-push <code>main</code> or a shared branch.</p>
+<h3 id="43-receive-changes-fetch-vs-pull">4.3 Receive changes: fetch vs pull</h3>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>fetch<span class="w">                          </span><span class="c1"># 🟢 download new commits, but DON'T touch your files or branch</span>
+git<span class="w"> </span>fetch<span class="w"> </span>--prune<span class="w">                  </span><span class="c1"># also remove references to branches deleted on the remote</span>
+git<span class="w"> </span>log<span class="w"> </span>HEAD..origin/main<span class="w"> </span>--oneline<span class="w">   </span><span class="c1"># 🟢 see what's new on the remote before merging</span>
+git<span class="w"> </span>pull<span class="w">                           </span><span class="c1"># fetch + integrate into your current branch</span>
+git<span class="w"> </span>pull<span class="w"> </span>--rebase<span class="w">                  </span><span class="c1"># fetch + rebase your local commits on top (linear history)</span>
+git<span class="w"> </span>pull<span class="w"> </span>--ff-only<span class="w">                 </span><span class="c1"># only fast-forward; refuse if a merge would be needed</span>
+</code></pre></div>
+
+<ul>
+<li><strong><code>fetch</code></strong> is the safe way to look first.</li>
+<li><strong><code>pull</code></strong> = <code>fetch</code> + (<code>merge</code> or <code>rebase</code>). Which one depends on your config: <code>git config --global pull.rebase true|false</code>. Teams usually agree on one; follow your team's convention.</li>
+</ul>
+<h3 id="44-tracking-branches">4.4 Tracking branches</h3>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>branch<span class="w"> </span>-vv<span class="w">                                  </span><span class="c1"># 🟢 which remote branch each local branch tracks</span>
+git<span class="w"> </span>branch<span class="w"> </span>-u<span class="w"> </span>origin/&lt;branch&gt;<span class="w">                   </span><span class="c1"># set the upstream of the current branch</span>
+git<span class="w"> </span>switch<span class="w"> </span>&lt;branch&gt;<span class="w">                             </span><span class="c1"># if &lt;branch&gt; exists only on origin, Git creates a tracking branch for you</span>
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>HEAD<span class="w">                         </span><span class="c1"># push the current branch under the same name and set upstream</span>
+</code></pre></div>
+
+<h3 id="45-forks-and-upstream-contributing-to-someone-elses-repo">4.5 Forks and upstream (contributing to someone else's repo)</h3>
+<p>You cannot push to a repo you don't own. The standard open-source flow:</p>
+<ol>
+<li>Click <strong>Fork</strong> on GitHub (creates your own copy).</li>
+<li>Clone <strong>your fork</strong>, then add the original as <code>upstream</code>:
+   <code>bash
+   git clone https://github.com/&lt;you&gt;/&lt;repo&gt;.git
+   cd &lt;repo&gt;
+   git remote add upstream https://github.com/&lt;original-owner&gt;/&lt;repo&gt;.git
+   git remote -v        # origin = your fork, upstream = the original</code></li>
+<li>Create a branch, commit, <code>git push -u origin &lt;branch&gt;</code>.</li>
+<li>Open a <strong>Pull Request</strong> from your fork's branch to the original repo's <code>main</code>.</li>
+<li>Keep your fork up to date:
+   <code>bash
+   git switch main
+   git fetch upstream
+   git merge upstream/main        # or: git rebase upstream/main
+   git push origin main</code></li>
+</ol>
+<h3 id="46-pull-requests-prs-on-github">4.6 Pull Requests (PRs) on GitHub</h3>
+<p>A PR is a request to merge one branch into another, with discussion and review.</p>
+<p><strong>Good PR checklist</strong></p>
+<ul>
+<li>Branch is up to date with <code>main</code> and builds locally; tests pass.</li>
+<li>Small and focused (one feature or fix).</li>
+<li>Clear title and description: what changed, why, and how to test.</li>
+<li>Link the issue, for example <code>Closes #42</code> (it closes the issue on merge).</li>
+<li>Reply to every review comment; push fixes to the same branch (the PR updates automatically).</li>
+</ul>
+<p><strong>Merge options on GitHub</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Result</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Create a merge commit</strong></td>
+<td>All commits kept + one merge commit</td>
+<td>You want full history</td>
+</tr>
+<tr>
+<td><strong>Squash and merge</strong></td>
+<td>All PR commits become <strong>one</strong> commit on <code>main</code></td>
+<td>Many small "wip" commits; keeps <code>main</code> clean (very common)</td>
+</tr>
+<tr>
+<td><strong>Rebase and merge</strong></td>
+<td>Commits replayed one by one on <code>main</code>, no merge commit</td>
+<td>You want linear history with all commits</td>
+</tr>
+</tbody>
+</table></div>
+<p>After merging: delete the branch on GitHub (button on the PR), then locally:</p>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>main
+git<span class="w"> </span>pull
+git<span class="w"> </span>branch<span class="w"> </span>-d<span class="w"> </span>&lt;feature-branch&gt;
+git<span class="w"> </span>fetch<span class="w"> </span>--prune
+</code></pre></div>
+
+<blockquote>
+<p>After a <strong>squash merge</strong>, <code>git branch -d</code> may say the branch is "not fully merged" (the commits have different hashes). If the PR is merged, <code>git branch -D &lt;branch&gt;</code> is fine.</p>
+</blockquote>
+<h3 id="47-other-github-features-worth-knowing">4.7 Other GitHub features worth knowing</h3>
+<ul>
+<li><strong>Issues</strong>: track bugs and tasks; reference with <code>#number</code> in commits and PRs.</li>
+<li><strong>README.md</strong>: the front page of the repo (Markdown).</li>
+<li><strong>Actions</strong>: automatic builds and tests (CI) defined in <code>.github/workflows/*.yml</code>.</li>
+<li><strong>Branch protection</strong> (Settings → Branches): require PR review and passing checks before merging to <code>main</code>.</li>
+<li><strong>Releases</strong>: packaged versions attached to tags.</li>
+<li><strong>Stars, Watch, Fork</strong>: bookmarking, notifications, copying.</li>
+<li><strong>Draft PR</strong>: signals "work in progress, not ready for review".</li>
+</ul>
+<hr />
+<h2 id="5-part-3-practice-flow">5. Part 3: Practice flow</h2>
+<h3 id="51-the-daily-feature-workflow-memorize-this">5.1 The daily feature workflow (memorize this)</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 1. Start from an up-to-date main</span>
+git<span class="w"> </span>switch<span class="w"> </span>main
+git<span class="w"> </span>pull
+
+<span class="c1"># 2. Create a branch for your task</span>
+git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>feature/player-validation
+
+<span class="c1"># 3. Work: edit code, then check what you changed</span>
+git<span class="w"> </span>status
+git<span class="w"> </span>diff
+
+<span class="c1"># 4. Commit small, logical steps</span>
+git<span class="w"> </span>add<span class="w"> </span>src/main/java/.../PlayerService.java
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Add validation for player age"</span>
+
+<span class="c1"># 5. (Optional) Stay up to date while working</span>
+git<span class="w"> </span>fetch
+git<span class="w"> </span>rebase<span class="w"> </span>origin/main<span class="w">          </span><span class="c1"># or: git merge origin/main (follow your team's rule)</span>
+
+<span class="c1"># 6. Push your branch (first time with -u)</span>
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>feature/player-validation
+
+<span class="c1"># 7. Open a Pull Request on GitHub → review → merge</span>
+
+<span class="c1"># 8. Clean up</span>
+git<span class="w"> </span>switch<span class="w"> </span>main
+git<span class="w"> </span>pull
+git<span class="w"> </span>branch<span class="w"> </span>-d<span class="w"> </span>feature/player-validation
+git<span class="w"> </span>fetch<span class="w"> </span>--prune
+</code></pre></div>
+
+<h3 id="52-before-you-open-a-pr-tidy-your-branch">5.2 Before you open a PR: tidy your branch</h3>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>fetch<span class="w"> </span>origin
+git<span class="w"> </span>rebase<span class="w"> </span>origin/main<span class="w">              </span><span class="c1"># put your work on top of the latest main</span>
+git<span class="w"> </span>rebase<span class="w"> </span>-i<span class="w"> </span>origin/main<span class="w">           </span><span class="c1"># (optional) squash "wip"/"fix typo" commits (see Part 4)</span>
+mvn<span class="w"> </span><span class="nb">test</span><span class="w">        </span><span class="c1"># or: ./gradlew test   ← make sure everything still passes</span>
+git<span class="w"> </span>push<span class="w"> </span>--force-with-lease<span class="w">         </span><span class="c1"># needed if you rebased a branch that was already pushed</span>
+</code></pre></div>
+
+<h3 id="53-responding-to-review-comments">5.3 Responding to review comments</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># make the requested changes</span>
+git<span class="w"> </span>add<span class="w"> </span>.
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Address review: extract validation method"</span>
+git<span class="w"> </span>push<span class="w">                            </span><span class="c1"># the PR updates automatically</span>
+</code></pre></div>
+
+<p>If the reviewer wants a clean history, squash at the end with <code>rebase -i</code> (or use <strong>Squash and merge</strong>).</p>
+<h3 id="54-hotfix-flow-urgent-bug-while-youre-mid-task">5.4 Hotfix flow (urgent bug while you're mid-task)</h3>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>stash<span class="w"> </span>push<span class="w"> </span>-m<span class="w"> </span><span class="s2">"wip: half-done feature"</span><span class="w">   </span><span class="c1"># shelve your current work</span>
+git<span class="w"> </span>switch<span class="w"> </span>main<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>pull
+git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>hotfix/null-pointer-login
+<span class="c1"># fix, test</span>
+git<span class="w"> </span>add<span class="w"> </span>.<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Fix NPE when login name is empty"</span>
+git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>hotfix/null-pointer-login
+<span class="c1"># open PR → merge</span>
+git<span class="w"> </span>switch<span class="w"> </span>feature/player-validation
+git<span class="w"> </span>stash<span class="w"> </span>pop<span class="w">                                 </span><span class="c1"># continue where you left off</span>
+</code></pre></div>
+
+<h3 id="55-committed-to-the-wrong-branch">5.5 Committed to the wrong branch</h3>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Example: you committed on main but meant to use a feature branch (nothing pushed yet)</span>
+git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>feature/new-work<span class="w">        </span><span class="c1"># new branch starts at your current commit (keeps the commit)</span>
+git<span class="w"> </span>switch<span class="w"> </span>main
+git<span class="w"> </span>reset<span class="w"> </span>--hard<span class="w"> </span>origin/main<span class="w">          </span><span class="c1"># 🔴 move main back to the remote state</span>
+</code></pre></div>
+
+<h3 id="56-resolve-a-conflict-during-a-pull-request-update">5.6 Resolve a conflict during a pull request update</h3>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>fetch<span class="w"> </span>origin
+git<span class="w"> </span>rebase<span class="w"> </span>origin/main<span class="w">        </span><span class="c1"># conflict appears</span>
+<span class="c1"># edit files → remove markers</span>
+git<span class="w"> </span>add<span class="w"> </span>&lt;resolved-files&gt;
+git<span class="w"> </span>rebase<span class="w"> </span>--continue
+git<span class="w"> </span>push<span class="w"> </span>--force-with-lease
+</code></pre></div>
+
+<hr />
+<h2 id="6-part-4-the-editor-vim">6. Part 4: The editor (Vim)</h2>
+<p>Git opens a text editor when it needs you to write or confirm text: commit messages (<code>git commit</code> without <code>-m</code>), interactive rebase (<code>git rebase -i</code>), merge commit messages, <code>git tag -a</code> without <code>-m</code>, <code>git commit --amend</code>. On Git for Windows this editor is usually <strong>Vim</strong>, which is the one with the strange "<code>i</code> to insert, <code>:wq</code> to save" behavior.</p>
+<h3 id="61-the-one-idea-you-need-vim-has-modes">6.1 The one idea you need: Vim has modes</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>How to enter</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Normal mode</strong> (default when it opens)</td>
+<td>Press <code>Esc</code></td>
+<td>Keys are <strong>commands</strong>, not text. Typing letters does not write them.</td>
+</tr>
+<tr>
+<td><strong>Insert mode</strong></td>
+<td>Press <code>i</code></td>
+<td>Keys type <strong>text</strong>, like a normal editor. The bottom shows <code>-- INSERT --</code>.</td>
+</tr>
+<tr>
+<td><strong>Command-line mode</strong></td>
+<td>Press <code>:</code> (from Normal mode)</td>
+<td>Type a command at the bottom, then <code>Enter</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>If you are ever lost: press <code>Esc</code> a couple of times, and you're back in Normal mode.</strong></p>
+<h3 id="62-survival-kit-the-5-things-you-must-know">6.2 Survival kit: the 5 things you must know</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>I want to...</th>
+<th>Keys</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start typing</td>
+<td><code>i</code></td>
+</tr>
+<tr>
+<td>Stop typing (back to Normal mode)</td>
+<td><code>Esc</code></td>
+</tr>
+<tr>
+<td><strong>Save and quit</strong></td>
+<td><code>Esc</code>, then <code>:wq</code>, then <code>Enter</code></td>
+</tr>
+<tr>
+<td><strong>Quit without saving</strong></td>
+<td><code>Esc</code>, then <code>:q!</code>, then <code>Enter</code></td>
+</tr>
+<tr>
+<td>Save only (stay in editor)</td>
+<td><code>Esc</code>, then <code>:w</code>, then <code>Enter</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Shortcuts for save and quit: <code>:x</code> (same as <code>:wq</code>), or <code>ZZ</code> in Normal mode (capital Z twice). Quit without saving: <code>ZQ</code>.</p>
+<h3 id="63-more-useful-vim-commands-normal-mode">6.3 More useful Vim commands (Normal mode)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arrow keys, or <code>h</code> <code>j</code> <code>k</code> <code>l</code></td>
+<td>Move left / down / up / right</td>
+</tr>
+<tr>
+<td><code>0</code> / <code>$</code></td>
+<td>Start / end of line</td>
+</tr>
+<tr>
+<td><code>gg</code> / <code>G</code></td>
+<td>First / last line of the file</td>
+</tr>
+<tr>
+<td><code>dd</code></td>
+<td>Delete (cut) the current line</td>
+</tr>
+<tr>
+<td><code>yy</code> then <code>p</code></td>
+<td>Copy the current line, then paste it below</td>
+</tr>
+<tr>
+<td><code>dd</code> then <code>p</code></td>
+<td>Move a line down (cut + paste below). Use <code>P</code> to paste above</td>
+</tr>
+<tr>
+<td><code>u</code></td>
+<td>Undo</td>
+</tr>
+<tr>
+<td><code>Ctrl+r</code></td>
+<td>Redo</td>
+</tr>
+<tr>
+<td><code>cw</code></td>
+<td>Change the word under the cursor (deletes it and enters Insert mode, great for swapping <code>pick</code> → <code>squash</code>)</td>
+</tr>
+<tr>
+<td><code>ciw</code></td>
+<td>Change the whole word the cursor is on</td>
+</tr>
+<tr>
+<td><code>A</code></td>
+<td>Jump to the end of the line and start inserting</td>
+</tr>
+<tr>
+<td><code>o</code></td>
+<td>Open a new line below and start inserting</td>
+</tr>
+<tr>
+<td><code>x</code></td>
+<td>Delete the character under the cursor</td>
+</tr>
+<tr>
+<td><code>/text</code> then <code>Enter</code></td>
+<td>Search; <code>n</code> = next match</td>
+</tr>
+<tr>
+<td><code>:set number</code></td>
+<td>Show line numbers</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="64-writing-a-commit-message-in-the-editor">6.4 Writing a commit message in the editor</h3>
+<p><code>git commit</code> (without <code>-m</code>) opens something like:</p>
+<div class="codehilite"><pre><span></span><code># Please enter the commit message for your changes. Lines starting
+# with '#' will be ignored, and an empty message aborts the commit.
+#
+# On branch feature/login
+# Changes to be committed:
+#       modified:   src/main/java/LoginService.java
+</code></pre></div>
+
+<p>Steps:</p>
+<ol>
+<li>Press <code>i</code> (Insert mode).</li>
+<li>Type the message: first line = short summary; blank line; then (optionally) a longer description.</li>
+<li>Press <code>Esc</code>.</li>
+<li>Type <code>:wq</code> and press <code>Enter</code>. The commit is created.</li>
+</ol>
+<p>Rules: lines starting with <code>#</code> are ignored. <strong>An empty message cancels the commit.</strong> If you change your mind, quit with <code>:q!</code> and Git aborts.</p>
+<h3 id="65-interactive-rebase-squash-reword-reorder-drop-commits">6.5 Interactive rebase: squash, reword, reorder, drop commits</h3>
+<p>This is where you combine many small commits into one before a PR.</p>
+<p><strong>Example:</strong> your branch has three commits:</p>
+<div class="codehilite"><pre><span></span><code>git log --oneline
+c3c3c3c fix typo
+b2b2b2b wip validation
+a1a1a1a Add player validation
+</code></pre></div>
+
+<p>Run:</p>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>rebase<span class="w"> </span>-i<span class="w"> </span>HEAD~3<span class="w">          </span><span class="c1"># edit the last 3 commits</span>
+<span class="c1"># or relative to main:</span>
+git<span class="w"> </span>rebase<span class="w"> </span>-i<span class="w"> </span>origin/main<span class="w">     </span><span class="c1"># edit all commits of your branch</span>
+</code></pre></div>
+
+<p>Git opens the <strong>todo list</strong>. <strong>Oldest commit is at the top</strong> (the opposite of <code>git log</code>):</p>
+<div class="codehilite"><pre><span></span><code>pick a1a1a1a Add player validation
+pick b2b2b2b wip validation
+pick c3c3c3c fix typo
+
+# Commands:
+# p, pick   &lt;commit&gt; = use commit
+# r, reword &lt;commit&gt; = use commit, but edit the commit message
+# e, edit   &lt;commit&gt; = use commit, but stop for amending
+# s, squash &lt;commit&gt; = use commit, but meld into previous commit
+# f, fixup  &lt;commit&gt; = like "squash", but discard this commit's log message
+# d, drop   &lt;commit&gt; = remove commit
+</code></pre></div>
+
+<p>To squash everything into the first commit, change the <strong>second and third</strong> lines (keep the first as <code>pick</code>):</p>
+<ol>
+<li>Move the cursor to the word <code>pick</code> on line 2 (arrow keys).</li>
+<li>Press <code>cw</code>, type <code>squash</code> (or <code>s</code>), press <code>Esc</code>. Repeat on line 3.
+   (Or: press <code>i</code>, delete <code>pick</code> with Backspace, type <code>squash</code>, then <code>Esc</code>.)</li>
+</ol>
+<p>Result:</p>
+<div class="codehilite"><pre><span></span><code>pick a1a1a1a Add player validation
+squash b2b2b2b wip validation
+squash c3c3c3c fix typo
+</code></pre></div>
+
+<ol start="3">
+<li>Save and close: <code>Esc</code>, <code>:wq</code>, <code>Enter</code>.</li>
+<li>Git opens <strong>a second editor window</strong> to write the combined commit message. It lists all three messages. Edit it down to what you want (use <code>dd</code> to delete lines you don't need, keep or rewrite the first line), then <code>Esc</code>, <code>:wq</code>, <code>Enter</code>.</li>
+<li>Check: <code>git log --oneline</code> now shows one commit.</li>
+<li>If this branch was already pushed: <code>git push --force-with-lease</code>.</li>
+</ol>
+<p><strong>The commands in the todo list</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Short</th>
+<th>What it does</th>
+<th>Asks for a message editor?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pick</code></td>
+<td><code>p</code></td>
+<td>Keep the commit as is</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>reword</code></td>
+<td><code>r</code></td>
+<td>Keep the changes, change the message</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>edit</code></td>
+<td><code>e</code></td>
+<td>Pause here so you can change the commit's contents (then <code>git commit --amend</code> and <code>git rebase --continue</code>)</td>
+<td>Only if you amend</td>
+</tr>
+<tr>
+<td><code>squash</code></td>
+<td><code>s</code></td>
+<td>Merge into the previous commit, <strong>combine</strong> messages</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>fixup</code></td>
+<td><code>f</code></td>
+<td>Merge into the previous commit, <strong>discard</strong> this message</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>drop</code></td>
+<td><code>d</code></td>
+<td>Delete the commit completely</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Reorder commits:</strong> just move the lines (<code>dd</code> on a line, move the cursor, <code>p</code> to paste below).</p>
+<p><strong>Cancel the whole thing:</strong> in the todo list, delete all lines (or <code>:q!</code> without saving) and the rebase aborts. If a rebase is already in progress and you're stuck: <code>git rebase --abort</code>.</p>
+<p><strong>Shortcut for "fix up a specific earlier commit" without opening the editor to type commands:</strong></p>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>commit<span class="w"> </span>--fixup<span class="w"> </span>&lt;hash-of-the-commit-to-fix&gt;
+git<span class="w"> </span>rebase<span class="w"> </span>-i<span class="w"> </span>--autosquash<span class="w"> </span>origin/main<span class="w">     </span><span class="c1"># Git arranges the fixup lines for you; just save and close</span>
+</code></pre></div>
+
+<h3 id="66-squash-with-reset-editor-free-alternative">6.6 Squash with <code>reset</code> (editor-free alternative)</h3>
+<p>If you just want to turn the last N commits into one:</p>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>reset<span class="w"> </span>--soft<span class="w"> </span>HEAD~3<span class="w">        </span><span class="c1"># uncommit the last 3 commits, keep all changes staged</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Add player validation"</span>
+</code></pre></div>
+
+<p>This is simpler than <code>rebase -i</code> when you don't need to choose per commit. It only works for the <strong>last N commits</strong>.</p>
+<h3 id="67-merge-commit-message-editor">6.7 Merge commit message editor</h3>
+<p><code>git merge</code> (without fast-forward) opens the editor with a prefilled message like <code>Merge branch 'feature/login' into main</code>. Just save and close: <code>Esc</code>, <code>:wq</code>, <code>Enter</code> (or run <code>git merge --no-edit &lt;branch&gt;</code> to skip it).</p>
+<h3 id="68-stuck-situations">6.8 "Stuck!" situations</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keys type nothing / strange behavior</td>
+<td>You're in Normal mode. Press <code>i</code> to type.</td>
+</tr>
+<tr>
+<td><code>-- INSERT --</code> at the bottom and you want to save</td>
+<td><code>Esc</code>, then <code>:wq</code>, <code>Enter</code></td>
+</tr>
+<tr>
+<td>You typed <code>:wq</code> and it appeared as text in the file</td>
+<td>You were in Insert mode. Press <code>Esc</code> first, then delete the text, then <code>:wq</code>.</td>
+</tr>
+<tr>
+<td><code>E37: No write since last change</code> when using <code>:q</code></td>
+<td>Use <code>:wq</code> to save, or <code>:q!</code> to discard.</td>
+</tr>
+<tr>
+<td>You pressed <code>Ctrl+S</code> and the screen froze</td>
+<td>Terminal flow control. Press <code>Ctrl+Q</code> to unfreeze.</td>
+</tr>
+<tr>
+<td>You pressed <code>Ctrl+Z</code> and the editor vanished</td>
+<td>It's suspended. Type <code>fg</code> and press <code>Enter</code> to bring it back.</td>
+</tr>
+<tr>
+<td>Editor closed but Git says "rebase in progress"</td>
+<td><code>git rebase --continue</code> (if resolved) or <code>git rebase --abort</code> (to cancel).</td>
+</tr>
+<tr>
+<td>"Aborting commit due to empty commit message"</td>
+<td>You saved without any message. Run <code>git commit</code> again.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="69-change-the-editor-if-you-dislike-vim">6.9 Change the editor (if you dislike Vim)</h3>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>core.editor<span class="w"> </span><span class="s2">"nano"</span><span class="w">             </span><span class="c1"># simple terminal editor: Ctrl+O save, Enter confirm, Ctrl+X exit</span>
+git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>core.editor<span class="w"> </span><span class="s2">"code --wait"</span><span class="w">      </span><span class="c1"># VS Code (--wait makes Git wait until you close the tab)</span>
+git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>core.editor<span class="w"> </span><span class="s2">"notepad"</span><span class="w">          </span><span class="c1"># Windows Notepad (not great for rebase)</span>
+git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>--unset<span class="w"> </span>core.editor<span class="w">            </span><span class="c1"># go back to the default</span>
+</code></pre></div>
+
+<p>IntelliJ users can skip editors completely: <strong>Git → Commit</strong> has a message box, and <strong>Git tool window → Log → right-click a commit</strong> offers <em>Squash Commits</em>, <em>Edit Commit Message</em>, <em>Interactively Rebase from Here</em> with a visual dialog.</p>
+<hr />
+<h2 id="7-java-project-specifics">7. Java project specifics</h2>
+<h3 id="71-gitignore-for-java-mavengradle-intellij">7.1 .gitignore for Java (Maven/Gradle + IntelliJ)</h3>
+<p>Create <code>.gitignore</code> in the project root <strong>before your first commit</strong>:</p>
+<div class="codehilite"><pre><span></span><code># Compiled files
+*.class
+
+# Build output
+target/
+build/
+out/
+.gradle/
+
+# Packages
+*.jar
+*.war
+*.ear
+!gradle/wrapper/gradle-wrapper.jar
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Eclipse / VS Code
+.classpath
+.project
+.settings/
+.vscode/
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Secrets and local config: NEVER commit these
+.env
+*.env
+application-local.properties
+application-local.yml
+</code></pre></div>
+
+<p>Tips:</p>
+<ul>
+<li>Generate templates at <a href="https://www.toptal.com/developers/gitignore">gitignore.io</a> (search "Java, Maven, Gradle, IntelliJ").</li>
+<li>Commit <code>pom.xml</code> / <code>build.gradle</code>, the Gradle/Maven wrapper (<code>mvnw</code>, <code>gradlew</code>, <code>.mvn/</code>, <code>gradle/wrapper/</code>), <code>src/</code>, and <code>README.md</code>. Don't commit build output.</li>
+<li>If you committed something by mistake (for example <code>.idea/</code> or <code>target/</code>):
+  <code>bash
+  git rm -r --cached .idea target
+  git commit -m "Stop tracking IDE and build files"</code></li>
+</ul>
+<h3 id="72-secrets-never-commit-them">7.2 Secrets: never commit them</h3>
+<p>Passwords, API keys, tokens, and database credentials must not be in Git. <strong>Deleting them in a later commit does not remove them from history.</strong> If you leaked a secret, <strong>revoke/rotate it immediately</strong> (assume it is compromised), then clean history if needed. Use environment variables or a local config file listed in <code>.gitignore</code>, and commit a safe template such as <code>application-example.yml</code>.</p>
+<h3 id="73-intellij-idea-git-integration-where-things-are">7.3 IntelliJ IDEA Git integration: where things are</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Where in IDEA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>See changes and commit</td>
+<td>Commit tool window (<code>Ctrl+K</code> opens it)</td>
+</tr>
+<tr>
+<td>Push</td>
+<td><code>Ctrl+Shift+K</code></td>
+</tr>
+<tr>
+<td>Update (pull) project</td>
+<td><code>Ctrl+T</code></td>
+</tr>
+<tr>
+<td>Branches (create, switch, merge, rebase)</td>
+<td>Bottom-right branch widget, or Git → Branches</td>
+</tr>
+<tr>
+<td>Log / history graph</td>
+<td>Git tool window → Log</td>
+</tr>
+<tr>
+<td>Compare file with previous version</td>
+<td>Right-click file → Git → Show History / Compare with Branch</td>
+</tr>
+<tr>
+<td>Resolve conflicts</td>
+<td>Git → Resolve Conflicts</td>
+</tr>
+<tr>
+<td>Squash/reword/drop commits</td>
+<td>Git → Log → right-click commit</td>
+</tr>
+<tr>
+<td>Shelve (like stash)</td>
+<td>Git → Shelve Changes / Stash Changes</td>
+</tr>
+<tr>
+<td>Terminal</td>
+<td><code>Alt+F12</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Settings: <strong>Settings → Version Control → Git</strong>: verify the Git path; set <em>SSH executable</em> to <strong>Native</strong> if you use SSH config aliases.</p>
+<h3 id="74-line-endings-on-windows">7.4 Line endings on Windows</h3>
+<p><code>core.autocrlf true</code> (Windows) converts line endings so that files in the repo use LF while your working files use CRLF. If you see "LF will be replaced by CRLF" warnings, they're harmless. Teams often add a <code>.gitattributes</code> file with <code>* text=auto</code> for consistency.</p>
+<h3 id="75-dont-commit-generated-or-big-binaries">7.5 Don't commit generated or big binaries</h3>
+<p>Avoid committing JARs, large images, and database dumps. If you need to share big files, use releases, artifact repositories, or Git LFS.</p>
+<hr />
+<h2 id="8-good-commit-messages-and-branch-names">8. Good commit messages and branch names</h2>
+<h3 id="81-commit-messages">8.1 Commit messages</h3>
+<p>Format:</p>
+<div class="codehilite"><pre><span></span><code>&lt;short summary, up to ~50 chars, imperative mood&gt;
+
+&lt;optional body: what and why (not how), wrapped at ~72 chars&gt;
+
+&lt;optional footer: Closes #42&gt;
+</code></pre></div>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>✅ Good</th>
+<th>❌ Bad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Add email validation to registration</code></td>
+<td><code>fixed stuff</code></td>
+</tr>
+<tr>
+<td><code>Fix NPE when player list is empty</code></td>
+<td><code>changes</code></td>
+</tr>
+<tr>
+<td><code>Refactor OrderService to use streams</code></td>
+<td><code>asdf</code></td>
+</tr>
+<tr>
+<td><code>Update Spring Boot to 3.3.0</code></td>
+<td><code>final version real final</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Imperative mood</strong> = "Add", "Fix", "Remove" (it completes the sentence: "If applied, this commit will <em>Add email validation</em>").</p>
+<p><strong>Conventional Commits</strong> (a popular convention):</p>
+<div class="codehilite"><pre><span></span><code>feat: add player search endpoint
+fix: handle null name in PlayerMapper
+docs: update README with Docker instructions
+refactor: extract validation into separate class
+test: add unit tests for ScoreCalculator
+chore: bump Maven plugin versions
+</code></pre></div>
+
+<h3 id="82-branch-names">8.2 Branch names</h3>
+<div class="codehilite"><pre><span></span><code>feature/player-search
+bugfix/login-npe
+hotfix/payment-timeout
+docs/update-readme
+refactor/order-service
+feature/JIRA-123-add-filter     # include a ticket number if your team uses one
+</code></pre></div>
+
+<p>Use lowercase, hyphens, short but meaningful; no spaces.</p>
+<hr />
+<h2 id="9-undo-cheat-sheet">9. Undo cheat sheet</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Edited a file, want the old version back (not committed)</td>
+<td><code>git restore &lt;file&gt;</code> 🔴</td>
+</tr>
+<tr>
+<td>Staged the wrong file</td>
+<td><code>git restore --staged &lt;file&gt;</code></td>
+</tr>
+<tr>
+<td>Typo in the last commit message (not pushed)</td>
+<td><code>git commit --amend -m "New message"</code></td>
+</tr>
+<tr>
+<td>Forgot a file in the last commit (not pushed)</td>
+<td><code>git add &lt;file&gt;</code> then <code>git commit --amend --no-edit</code></td>
+</tr>
+<tr>
+<td>Last commit was a mistake, keep the code</td>
+<td><code>git reset --soft HEAD~1</code></td>
+</tr>
+<tr>
+<td>Last commit was a mistake, discard the code</td>
+<td><code>git reset --hard HEAD~1</code> 🔴</td>
+</tr>
+<tr>
+<td>A pushed commit was a mistake</td>
+<td><code>git revert &lt;hash&gt;</code> then <code>git push</code></td>
+</tr>
+<tr>
+<td>Wrong branch for my commit</td>
+<td>See section 5.5</td>
+</tr>
+<tr>
+<td>Deleted a branch by accident</td>
+<td><code>git reflog</code> → <code>git switch -c &lt;name&gt; &lt;hash&gt;</code></td>
+</tr>
+<tr>
+<td>Did <code>reset --hard</code> and lost commits</td>
+<td><code>git reflog</code> → <code>git reset --hard &lt;hash&gt;</code></td>
+</tr>
+<tr>
+<td>Merge went badly (still in progress)</td>
+<td><code>git merge --abort</code></td>
+</tr>
+<tr>
+<td>Rebase went badly (still in progress)</td>
+<td><code>git rebase --abort</code></td>
+</tr>
+<tr>
+<td>Rebase finished but it's wrong</td>
+<td><code>git reflog</code> → <code>git reset --hard ORIG_HEAD</code> or the pre-rebase <code>HEAD@{n}</code></td>
+</tr>
+<tr>
+<td>Committed a secret</td>
+<td>Rotate the secret first; then remove from history (needs history rewrite tools, ask a senior)</td>
+</tr>
+<tr>
+<td>Want to discard all local changes and match remote</td>
+<td><code>git fetch</code> then <code>git reset --hard origin/&lt;branch&gt;</code> 🔴</td>
+</tr>
+<tr>
+<td>Accidentally committed a large/unwanted file (not pushed)</td>
+<td><code>git rm --cached &lt;file&gt;</code> → <code>git commit --amend</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="10-common-errors-and-fixes">10. Common errors and fixes</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Error message</th>
+<th>Meaning</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fatal: not a git repository</code></td>
+<td>You're not inside a repo folder</td>
+<td><code>cd</code> into the project, or <code>git init</code> / <code>git clone</code></td>
+</tr>
+<tr>
+<td><code>error: src refspec main does not match any</code></td>
+<td>Your local branch isn't called <code>main</code>, or there are no commits</td>
+<td><code>git branch -M main</code> and make at least one commit</td>
+</tr>
+<tr>
+<td><code>! [rejected] main -&gt; main (fetch first)</code> / <code>non-fast-forward</code></td>
+<td>Remote has commits you don't have</td>
+<td><code>git pull --rebase</code> (or <code>git pull</code>), then push again</td>
+</tr>
+<tr>
+<td><code>fatal: refusing to merge unrelated histories</code></td>
+<td>Two repos with no common ancestor (e.g., repo created with a README on GitHub + separate local history)</td>
+<td><code>git pull origin main --allow-unrelated-histories</code> (only if you really intend to combine them)</td>
+</tr>
+<tr>
+<td><code>Permission denied (publickey)</code></td>
+<td>SSH key not accepted</td>
+<td>Check <code>ssh -T git@github.com</code>, make sure the public key is on your GitHub account and the correct key is offered</td>
+</tr>
+<tr>
+<td><code>remote: Support for password authentication was removed</code></td>
+<td>GitHub doesn't accept account passwords</td>
+<td>Use browser login via Git Credential Manager, or a personal access token, or SSH</td>
+</tr>
+<tr>
+<td><code>fatal: Authentication failed</code> / <code>403</code></td>
+<td>Wrong or expired credentials/token, or no write access to that repo</td>
+<td>Re-authenticate, check the repo permissions, or fork it instead</td>
+</tr>
+<tr>
+<td><code>Your local changes would be overwritten by checkout/merge</code></td>
+<td>Uncommitted edits conflict with the incoming change</td>
+<td>Commit or <code>git stash</code> first</td>
+</tr>
+<tr>
+<td><code>You are in 'detached HEAD' state</code></td>
+<td>You checked out a commit/tag</td>
+<td><code>git switch -c &lt;name&gt;</code> to keep work, or <code>git switch main</code> to leave</td>
+</tr>
+<tr>
+<td><code>error: failed to push some refs</code></td>
+<td>Many causes, read the line above it for the real reason</td>
+<td>Often the remote is ahead: pull first</td>
+</tr>
+<tr>
+<td><code>warning: LF will be replaced by CRLF</code></td>
+<td>Line-ending conversion notice</td>
+<td>Harmless; see section 7.4</td>
+</tr>
+<tr>
+<td><code>fatal: pathspec '&lt;x&gt;' did not match any files</code></td>
+<td>Typo, or the file doesn't exist/untracked</td>
+<td>Check the name with <code>git status</code> / <code>ls</code></td>
+</tr>
+<tr>
+<td><code>error: The branch '&lt;x&gt;' is not fully merged</code></td>
+<td>Branch has commits not in the current branch</td>
+<td>If you're sure, <code>git branch -D &lt;x&gt;</code></td>
+</tr>
+<tr>
+<td><code>GH007: Your push would publish a private email address</code></td>
+<td>GitHub email privacy is on</td>
+<td>Use your <code>...@users.noreply.github.com</code> address for commits</td>
+</tr>
+<tr>
+<td><code>fatal: unable to access ... Could not resolve host</code></td>
+<td>No internet/DNS/proxy problem</td>
+<td>Check the network or proxy settings</td>
+</tr>
+<tr>
+<td><code>Another git process seems to be running</code> (<code>index.lock</code>)</td>
+<td>A crashed Git left a lock file</td>
+<td>Make sure no Git process is running, then delete <code>.git/index.lock</code></td>
+</tr>
+<tr>
+<td>Vim appeared and you don't know what to do</td>
+<td>See <a href="#6-part-4-the-editor-vim">Part 4</a></td>
+<td><code>Esc</code>, <code>:q!</code> to cancel, or <code>i</code> → type → <code>Esc</code> → <code>:wq</code> to save</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="11-practice-sandbox-exercises">11. Practice sandbox: exercises</h2>
+<p>Create a throwaway repo and break it safely. Nothing here touches GitHub until exercise 9.</p>
+<div class="codehilite"><pre><span></span><code>mkdir<span class="w"> </span>git-sandbox<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>git-sandbox
+git<span class="w"> </span>init
+git<span class="w"> </span>config<span class="w"> </span>user.name<span class="w"> </span><span class="s2">"Practice User"</span><span class="w">        </span><span class="c1"># local identity for the sandbox only</span>
+git<span class="w"> </span>config<span class="w"> </span>user.email<span class="w"> </span><span class="s2">"practice@example.com"</span>
+</code></pre></div>
+
+<h3 id="exercise-1-first-commits">Exercise 1: first commits</h3>
+<div class="codehilite"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s2">"# Sandbox"</span><span class="w"> </span>&gt;<span class="w"> </span>README.md
+git<span class="w"> </span>status<span class="w">                       </span><span class="c1"># untracked</span>
+git<span class="w"> </span>add<span class="w"> </span>README.md
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Add README"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Line 2"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>README.md
+git<span class="w"> </span>diff<span class="w">                         </span><span class="c1"># see the change</span>
+git<span class="w"> </span>commit<span class="w"> </span>-am<span class="w"> </span><span class="s2">"Update README"</span>
+git<span class="w"> </span>log<span class="w"> </span>--oneline
+</code></pre></div>
+
+<h3 id="exercise-2-branches-and-merge">Exercise 2: branches and merge</h3>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>feature/hello
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"public class Hello {}"</span><span class="w"> </span>&gt;<span class="w"> </span>Hello.java
+git<span class="w"> </span>add<span class="w"> </span>.<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Add Hello class"</span>
+git<span class="w"> </span>switch<span class="w"> </span>main
+git<span class="w"> </span>merge<span class="w"> </span>feature/hello<span class="w">          </span><span class="c1"># fast-forward</span>
+git<span class="w"> </span>branch<span class="w"> </span>-d<span class="w"> </span>feature/hello
+git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>--graph<span class="w"> </span>--decorate
+</code></pre></div>
+
+<h3 id="exercise-3-create-and-resolve-a-conflict">Exercise 3: create and resolve a conflict</h3>
+<div class="codehilite"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s2">"color=red"</span><span class="w"> </span>&gt;<span class="w"> </span>config.txt
+git<span class="w"> </span>add<span class="w"> </span>.<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Add config"</span>
+
+git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>branch-a
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"color=blue"</span><span class="w"> </span>&gt;<span class="w"> </span>config.txt
+git<span class="w"> </span>commit<span class="w"> </span>-am<span class="w"> </span><span class="s2">"Set blue"</span>
+
+git<span class="w"> </span>switch<span class="w"> </span>main
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"color=green"</span><span class="w"> </span>&gt;<span class="w"> </span>config.txt
+git<span class="w"> </span>commit<span class="w"> </span>-am<span class="w"> </span><span class="s2">"Set green"</span>
+
+git<span class="w"> </span>merge<span class="w"> </span>branch-a<span class="w">               </span><span class="c1"># CONFLICT!</span>
+git<span class="w"> </span>status<span class="w">                       </span><span class="c1"># "both modified: config.txt"</span>
+<span class="c1"># open config.txt, choose the final content, remove the &lt;&lt;&lt;&lt;&lt;&lt;&lt; ======= &gt;&gt;&gt;&gt;&gt;&gt;&gt; lines</span>
+git<span class="w"> </span>add<span class="w"> </span>config.txt
+git<span class="w"> </span>commit<span class="w">                       </span><span class="c1"># opens the editor: Esc, :wq (see Part 4)</span>
+</code></pre></div>
+
+<h3 id="exercise-4-undo-things">Exercise 4: undo things</h3>
+<div class="codehilite"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s2">"mistake"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>README.md
+git<span class="w"> </span>restore<span class="w"> </span>README.md<span class="w">                    </span><span class="c1"># discard it</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"oops"</span><span class="w"> </span>&gt;<span class="w"> </span>oops.txt
+git<span class="w"> </span>add<span class="w"> </span>oops.txt
+git<span class="w"> </span>restore<span class="w"> </span>--staged<span class="w"> </span>oops.txt<span class="w">            </span><span class="c1"># unstage it</span>
+git<span class="w"> </span>commit<span class="w"> </span>--allow-empty<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Bad commit"</span>
+git<span class="w"> </span>reset<span class="w"> </span>--soft<span class="w"> </span>HEAD~1<span class="w">                  </span><span class="c1"># undo the commit, keep changes</span>
+git<span class="w"> </span>reset<span class="w"> </span>--hard<span class="w"> </span>HEAD<span class="w">                    </span><span class="c1"># 🔴 drop staged/working changes</span>
+git<span class="w"> </span>reflog<span class="w">                               </span><span class="c1"># see your whole journey</span>
+</code></pre></div>
+
+<h3 id="exercise-5-stash">Exercise 5: stash</h3>
+<div class="codehilite"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s2">"half done"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>README.md
+git<span class="w"> </span>stash<span class="w"> </span>push<span class="w"> </span>-m<span class="w"> </span><span class="s2">"half-done work"</span>
+git<span class="w"> </span>status<span class="w">                               </span><span class="c1"># clean</span>
+git<span class="w"> </span>stash<span class="w"> </span>list
+git<span class="w"> </span>stash<span class="w"> </span>pop
+</code></pre></div>
+
+<h3 id="exercise-6-squash-with-the-editor">Exercise 6: squash with the editor</h3>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>feature/squash-me
+<span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">3</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"step </span><span class="nv">$i</span><span class="s2">"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>notes.txt<span class="p">;</span><span class="w"> </span>git<span class="w"> </span>add<span class="w"> </span>notes.txt<span class="p">;</span><span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"wip </span><span class="nv">$i</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w">                        </span><span class="c1"># 3 wip commits</span>
+git<span class="w"> </span>rebase<span class="w"> </span>-i<span class="w"> </span>HEAD~3
+<span class="c1"># In Vim: keep line 1 as "pick", change lines 2 and 3 to "squash" (cw → squash → Esc)</span>
+<span class="c1"># :wq → edit the combined message → :wq</span>
+git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w">                        </span><span class="c1"># now 1 commit</span>
+</code></pre></div>
+
+<p>Variant: repeat with <code>fixup</code> instead of <code>squash</code> (no second editor), or use <code>git reset --soft HEAD~3</code> + <code>git commit</code>.</p>
+<h3 id="exercise-7-reword-reorder-drop">Exercise 7: reword, reorder, drop</h3>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>rebase<span class="w"> </span>-i<span class="w"> </span>HEAD~3
+<span class="c1"># change "pick" to "reword" on one line, "drop" on another, swap two lines with dd + p</span>
+</code></pre></div>
+
+<h3 id="exercise-8-rescue-a-lost-commit-with-reflog">Exercise 8: rescue a "lost" commit with reflog</h3>
+<div class="codehilite"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>main
+git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>temp
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"important"</span><span class="w"> </span>&gt;<span class="w"> </span>important.txt<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>add<span class="w"> </span>.<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Important work"</span>
+git<span class="w"> </span>switch<span class="w"> </span>main
+git<span class="w"> </span>branch<span class="w"> </span>-D<span class="w"> </span>temp<span class="w">                       </span><span class="c1"># 🔴 oops, deleted the branch</span>
+git<span class="w"> </span>reflog<span class="w">                               </span><span class="c1"># find the hash of "Important work"</span>
+git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>rescued<span class="w"> </span>&lt;hash&gt;<span class="w">             </span><span class="c1"># it's back</span>
+</code></pre></div>
+
+<h3 id="exercise-9-connect-to-github-real-remote">Exercise 9: connect to GitHub (real remote)</h3>
+<ol>
+<li>On GitHub, create a new <strong>empty</strong> repository named <code>git-sandbox</code> (no README).</li>
+<li>Back in the terminal:
+   <code>bash
+   git branch -M main
+   git remote add origin https://github.com/&lt;your-username&gt;/git-sandbox.git
+   git push -u origin main</code></li>
+<li>Create a branch, push it, and open a PR in the browser:
+   <code>bash
+   git switch -c feature/pr-practice
+   echo "PR practice" &gt;&gt; README.md
+   git commit -am "Add PR practice line"
+   git push -u origin feature/pr-practice</code></li>
+<li>On GitHub: click <strong>Compare &amp; pull request</strong>, review the diff, try each of the three merge options on different practice PRs, then sync locally:
+   <code>bash
+   git switch main
+   git pull
+   git branch -d feature/pr-practice     # after a squash merge you may need -D
+   git fetch --prune</code></li>
+</ol>
+<h3 id="exercise-10-simulate-a-teammate-conflict-with-the-remote">Exercise 10: simulate a teammate (conflict with the remote)</h3>
+<ol>
+<li>On GitHub, edit <code>README.md</code> in the browser and commit directly to <code>main</code> ("Edit file").</li>
+<li>Locally, without pulling, edit the same line and commit it.</li>
+<li>Try <code>git push</code> (rejected), then <code>git pull</code> (conflict), resolve, <code>git add</code>, <code>git commit</code> (or <code>git rebase --continue</code>), <code>git push</code>.</li>
+</ol>
+<p>When you're finished, delete the sandbox: <code>cd .. &amp;&amp; rm -rf git-sandbox</code>, and delete the GitHub repo in Settings → Danger Zone.</p>
+<hr />
+<h2 id="12-one-page-cheat-sheet">12. One-page cheat sheet</h2>
+<p><strong>Setup:</strong> <code>git config --global user.name "…"</code> · <code>git config --global user.email "…"</code> · <code>git config --list</code></p>
+<p><strong>Start:</strong> <code>git init</code> · <code>git clone &lt;url&gt;</code></p>
+<p><strong>Inspect:</strong> <code>git status</code> · <code>git diff</code> · <code>git diff --staged</code> · <code>git log --oneline --graph --decorate --all</code> · <code>git show &lt;hash&gt;</code></p>
+<p><strong>Save:</strong> <code>git add &lt;file&gt;</code> · <code>git add -p</code> · <code>git commit -m "msg"</code> · <code>git commit --amend</code></p>
+<p><strong>Branch:</strong> <code>git branch</code> · <code>git switch &lt;b&gt;</code> · <code>git switch -c &lt;b&gt;</code> · <code>git branch -d &lt;b&gt;</code></p>
+<p><strong>Combine:</strong> <code>git merge &lt;b&gt;</code> · <code>git rebase &lt;b&gt;</code> · <code>git cherry-pick &lt;hash&gt;</code> · <code>git merge --abort</code> · <code>git rebase --abort</code></p>
+<p><strong>Undo:</strong> <code>git restore &lt;f&gt;</code> · <code>git restore --staged &lt;f&gt;</code> · <code>git reset --soft HEAD~1</code> · <code>git revert &lt;hash&gt;</code> · <code>git reflog</code></p>
+<p><strong>Stash:</strong> <code>git stash</code> · <code>git stash list</code> · <code>git stash pop</code></p>
+<p><strong>Remote:</strong> <code>git remote -v</code> · <code>git fetch</code> · <code>git pull</code> · <code>git push</code> · <code>git push -u origin &lt;b&gt;</code> · <code>git push origin --delete &lt;b&gt;</code></p>
+<p><strong>Tags:</strong> <code>git tag -a v1.0.0 -m "…"</code> · <code>git push origin --tags</code></p>
+<p><strong>Vim:</strong> <code>i</code> = insert · <code>Esc</code> = stop typing · <code>:wq</code> + Enter = save &amp; quit · <code>:q!</code> + Enter = quit without saving</p>
+<p><strong>Rebase todo words:</strong> <code>pick</code> keep · <code>reword</code> change message · <code>squash</code> merge + combine messages · <code>fixup</code> merge, drop message · <code>drop</code> delete</p>
+<p><strong>Daily flow:</strong> <code>git switch main</code> → <code>git pull</code> → <code>git switch -c feature/x</code> → edit → <code>git add</code> → <code>git commit</code> → <code>git push -u origin feature/x</code> → PR → merge → <code>git switch main</code> → <code>git pull</code> → <code>git branch -d feature/x</code></p>
+<h3 id="safety-rules">Safety rules</h3>
+<ol>
+<li><code>git status</code> before and after anything unusual.</li>
+<li>Commit often, in small logical steps; push at least daily so your work is backed up.</li>
+<li>Never rewrite (<code>amend</code>, <code>rebase</code>, <code>reset</code>) commits that others may have pulled; use <code>revert</code> instead.</li>
+<li>Never force-push <code>main</code>. Use <code>--force-with-lease</code>, not <code>--force</code>, on your own branches.</li>
+<li>Never commit secrets, <code>target/</code>, <code>build/</code>, or <code>.idea/</code>.</li>
+<li>Pull/rebase before you push; run the tests before you open a PR.</li>
+<li>If something goes wrong: stop, don't panic, run <code>git status</code>, <code>git log --oneline --graph --all</code>, and <code>git reflog</code>. Almost everything committed is recoverable.</li>
+</ol>
+<hr />
+<h2 id="13-glossary">13. Glossary</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Repository (repo)</strong></td>
+<td>A project folder tracked by Git, including its full history (in the hidden <code>.git</code> folder)</td>
+</tr>
+<tr>
+<td><strong>Commit</strong></td>
+<td>A saved snapshot with an author, date, message, and hash</td>
+</tr>
+<tr>
+<td><strong>Hash / SHA</strong></td>
+<td>The unique ID of a commit (40 characters; the first 7 are usually enough)</td>
+</tr>
+<tr>
+<td><strong>Branch</strong></td>
+<td>A movable pointer to a commit</td>
+</tr>
+<tr>
+<td><strong>HEAD</strong></td>
+<td>Your current position (usually the current branch's latest commit)</td>
+</tr>
+<tr>
+<td><strong><code>HEAD~1</code></strong></td>
+<td>The commit before HEAD (<code>HEAD~3</code> = three commits back)</td>
+</tr>
+<tr>
+<td><strong>Working directory</strong></td>
+<td>The files on disk that you edit</td>
+</tr>
+<tr>
+<td><strong>Staging area / index</strong></td>
+<td>The preparation zone for the next commit</td>
+</tr>
+<tr>
+<td><strong>Remote</strong></td>
+<td>A version of the repo hosted elsewhere (e.g., GitHub)</td>
+</tr>
+<tr>
+<td><strong>origin</strong></td>
+<td>The default name of the main remote</td>
+</tr>
+<tr>
+<td><strong>upstream</strong></td>
+<td>(1) the remote branch a local branch tracks; (2) by convention, the original repo you forked from</td>
+</tr>
+<tr>
+<td><strong>Clone</strong></td>
+<td>Copy a repo from a remote to your machine</td>
+</tr>
+<tr>
+<td><strong>Fork</strong></td>
+<td>Your own copy of someone else's GitHub repo</td>
+</tr>
+<tr>
+<td><strong>Pull Request (PR)</strong></td>
+<td>A request to merge a branch, with review and discussion</td>
+</tr>
+<tr>
+<td><strong>Merge</strong></td>
+<td>Combine histories</td>
+</tr>
+<tr>
+<td><strong>Fast-forward</strong></td>
+<td>A merge that just moves the branch pointer, creating no new commit</td>
+</tr>
+<tr>
+<td><strong>Rebase</strong></td>
+<td>Replay commits on top of another base, creating new commits</td>
+</tr>
+<tr>
+<td><strong>Squash</strong></td>
+<td>Combine several commits into one</td>
+</tr>
+<tr>
+<td><strong>Cherry-pick</strong></td>
+<td>Copy a specific commit to another branch</td>
+</tr>
+<tr>
+<td><strong>Stash</strong></td>
+<td>A temporary shelf for uncommitted changes</td>
+</tr>
+<tr>
+<td><strong>Tag</strong></td>
+<td>A permanent label on a commit (e.g., <code>v1.0.0</code>)</td>
+</tr>
+<tr>
+<td><strong>Conflict</strong></td>
+<td>Two changes touch the same lines; you must choose the final result</td>
+</tr>
+<tr>
+<td><strong>Detached HEAD</strong></td>
+<td>HEAD points at a commit instead of a branch</td>
+</tr>
+<tr>
+<td><strong>Reflog</strong></td>
+<td>A local log of where HEAD has been, used to recover lost commits</td>
+</tr>
+<tr>
+<td><strong><code>.gitignore</code></strong></td>
+<td>A file listing paths Git should ignore</td>
+</tr>
+<tr>
+<td><strong>Tracked / untracked</strong></td>
+<td>Whether Git already knows about a file</td>
+</tr>
+<tr>
+<td><strong>CI</strong></td>
+<td>Continuous Integration: automatic build and tests (GitHub Actions)</td>
+</tr>
+<tr>
+<td><strong>Vim</strong></td>
+<td>The terminal text editor Git often opens; modes: Normal, Insert, Command</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<p><em>Tip: keep this file in a folder like <code>~/notes/</code> and update it with commands you learn. The best way to learn Git is to break things in the sandbox (section 11) and fix them.</em></p></article></main><button id="top">Back to top</button><script>
+(()=>{const r=document.documentElement;try{r.dataset.theme=localStorage.t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){r.dataset.theme='light'}
+document.getElementById('th').onclick=()=>{const t=r.dataset.theme=='dark'?'light':'dark';r.dataset.theme=t;try{localStorage.t=t}catch(e){}};
+document.querySelectorAll('pre').forEach(p=>{const b=document.createElement('button');b.className='cp';b.textContent='Copy';b.onclick=()=>{navigator.clipboard.writeText(p.innerText.replace(/Copy$/,'').trimEnd()).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)})};p.appendChild(b)});
+const links=[...document.querySelectorAll('nav a')],hs=links.map(a=>document.getElementById(a.hash.slice(1)));
+const toTop=document.getElementById('top');toTop.onclick=()=>scrollTo({top:0});
+addEventListener('scroll',()=>{let k=0;hs.forEach((h,i)=>{if(h.getBoundingClientRect().top<140)k=i});links.forEach((a,i)=>a.classList.toggle('on',i==k));toTop.style.display=scrollY>800?'block':'none'},{passive:true});dispatchEvent(new Event('scroll'))})();
+</script></body></html>
