@@ -1,0 +1,38 @@
+flowchart TD
+    subgraph WD["📁 Working Directory (Untracked / Modified)"]
+        F1["New File (Untracked)"]
+        F2["Modified File (Tracked)"]
+    end
+
+    subgraph SA["📦 Staging Area (Index)"]
+        S1["Staged Changes"]
+    end
+
+    subgraph LR["💾 Local Repository (.git / HEAD)"]
+        C1["Commit History (Branches)"]
+        HEAD["HEAD Pointer"]
+    end
+
+    subgraph RR["☁️ Remote Repository (Origin)"]
+        R1["Remote Branches"]
+    end
+
+    %% Add / Stage
+    F1 -- "git add <file>" --> S1
+    F2 -- "git add <file>" --> S1
+    F2 -. "git commit -a -m 'msg' (skips staging for tracked only)" .-> C1
+
+    %% Commit
+    S1 -- "git commit -m 'msg'" --> C1
+    C1 --- HEAD
+
+    %% Push / Pull
+    C1 -- "git push" --> R1
+    R1 -- "git fetch (safe, downloads only)" --> C1
+    R1 -- "git pull (fetch + merge)" --> C1
+
+    %% Diff commands
+    F2 -. "git diff" .-> SA
+    S1 -. "git diff --staged / --cached" .-> C1
+    F2 -. "git diff HEAD" .-> C1
+    F2 -. "git diff <branch>" .-> LR
